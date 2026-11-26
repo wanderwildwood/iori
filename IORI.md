@@ -580,6 +580,12 @@ would set `release.yml` off six times once Actions is on.
 13. Upstream fixes: the two fix commits (all-day events by their date; honour
     `canShowBadge()`) can go to gezimos as issue patches, each on its own.
 
+### Release notes, v1.0.5
+
+> # Home 1.0.5
+>
+> - **Dialogs in dark mode:** a long dialog, such as Default apps, keeps its whole rounded rim in dark mode. Before, its top and bottom were cut off and the sides ran off the screen.
+
 ### Release notes, v1.0.4
 
 > # Home 1.0.4
