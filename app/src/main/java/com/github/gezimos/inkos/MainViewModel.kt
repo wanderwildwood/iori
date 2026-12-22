@@ -1072,13 +1072,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // ================================================================================
     // ================================================================================
 
+    // iori: the system's own minute tick, not a loop of 60 s waits: a loop runs up to a minute late
+    // (and drifts again after each sleep). Quiet while the screen is off; onResume catches up.
+    // ACTION_TIME_CHANGED is also sent when the phone's 12/24-hour setting changes.
+    private val clockReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: android.content.Intent) = updateClockState()
+    }
+
     init {
-        viewModelScope.launch {
-            while (true) {
-                updateClockState()
-                kotlinx.coroutines.delay(60_000L)
-            }
-        }
+        updateClockState()
+        appContext.registerReceiver(clockReceiver, android.content.IntentFilter().apply {
+            addAction(android.content.Intent.ACTION_TIME_TICK)
+            addAction(android.content.Intent.ACTION_TIME_CHANGED)
+            addAction(android.content.Intent.ACTION_TIMEZONE_CHANGED)
+        })
+    }
+
+    override fun onCleared() {
+        appContext.unregisterReceiver(clockReceiver)
+        super.onCleared()
     }
 
     private fun updateClockState() {
