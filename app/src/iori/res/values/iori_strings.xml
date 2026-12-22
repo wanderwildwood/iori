@@ -255,10 +255,10 @@
     <string name="iori_one_font">One font everywhere</string>
     <string name="iori_window_title">Window title</string>
     <string name="iori_show_window">Show the window</string>
-    <!-- 11-19 MuditaOS 2.0: an app's own e-ink mode, from its long-press menu -->
     <!-- The brightness gesture, where the phone has automatic brightness on -->
     <string name="iori_light_off">Light off, automatic brightness paused</string>
     <string name="iori_light_automatic">Automatic brightness on again</string>
+    <!-- 11-19 MuditaOS 2.0: an app's own e-ink mode, from its long-press menu -->
     <string name="iori_eink_mode">E-ink mode</string>
     <!-- Android 13+ keeps an app installed from a file out of notification access and Accessibility
          until App info, then ⋮, then Allow restricted settings. Same words as the other apps. -->
