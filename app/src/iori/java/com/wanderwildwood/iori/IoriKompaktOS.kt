@@ -6,6 +6,7 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import com.github.gezimos.inkos.data.Constants
@@ -30,7 +31,11 @@ object IoriKompaktOS {
     private const val ACTION_REFRESH = "com.kompakt.service.action.REFRESH"
     private const val KEY_DEFAULTS = "iori_kompaktos_defaults"
 
+    /** Two automatic refreshes asked for within this time are one. */
+    private const val REFRESH_GAP_MS = 500L
+
     @Volatile private var known: Boolean? = null
+    @Volatile private var lastRefresh = 0L
 
     /** Whether this phone runs KompaktOS: its Kompakt app is installed. */
     fun isKompaktOS(context: Context): Boolean = known ?: try {
@@ -45,12 +50,29 @@ object IoriKompaktOS {
         if (!isKompaktOS(context)) return false
         return try {
             context.sendBroadcast(Intent(ACTION_REFRESH).setPackage(SERVICE_PACKAGE))
+            lastRefresh = SystemClock.elapsedRealtime()
             true
         } catch (e: Exception) {
             Log.w(TAG, "refresh broadcast failed", e)
             false
         }
     }
+
+    /**
+     * The same for Auto E-ink refresh. Going home asks more than once (the page change, the Home
+     * press, the resume), and the panel would flash each time, so one that comes right after
+     * another is left out. The gesture asks [refresh] and is never left out. False where there
+     * is no KompaktOS.
+     */
+    fun refreshAuto(context: Context): Boolean {
+        if (!isKompaktOS(context)) return false
+        if (justRefreshed(SystemClock.elapsedRealtime(), lastRefresh)) return true
+        return refresh(context)
+    }
+
+    /** Both in milliseconds since the phone started; [last] is 0 before the first refresh. */
+    internal fun justRefreshed(now: Long, last: Long): Boolean =
+        last > 0L && now - last < REFRESH_GAP_MS
 
     /** Opens the Kompakt app, where the e-ink modes are. */
     fun openKompaktApp(context: Context): Boolean {

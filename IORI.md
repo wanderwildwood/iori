@@ -116,7 +116,7 @@ Upstream files change only at the lines below, each marked with `iori:` in a com
 else iori adds is in its own files: `app/iori.gradle`, `app/src/iori/`, `app/src/debug/`
 (debug's manifest overlay), and the new files of the carried commits. A run of changed lines is
 held between `iori: begin` and `iori: end` (written `6-15` below; both ends are markers, and every
-line between them counts as marked). The tree has **213** marker lines.
+line between them counts as marked). The tree has **215** marker lines.
 
 What Home adds to the merged manifest is the two `AndroidManifest.xml` blocks below (four
 permissions; two exported providers and a receiver) and, in debug builds only,
@@ -161,7 +161,7 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/helper/SearchHelper.kt` | 585 | a contact opens in Contacts (enishi) first, inkOS's chooser if that fails |
 | `app/src/main/java/com/github/gezimos/inkos/helper/WallpaperUtility.kt` | 27 | 19 Nov: the fourteen picture wallpapers are gone from `PRESET_WALLPAPERS`; one marker comment stands for the fourteen lines. White, Black and the generated patterns stay |
 | `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 17 | the brightness-gesture toast, written in code, through `IoriNames.named` |
-| `app/src/main/java/com/github/gezimos/inkos/helper/utils/EinkRefreshHelper.kt` | 50 | the e-ink refresh gesture asks KompaktOS for its own full refresh (broadcast `com.kompakt.service.action.REFRESH`); elsewhere inkOS's overlay flash as before |
+| `app/src/main/java/com/github/gezimos/inkos/helper/utils/EinkRefreshHelper.kt` | 20, 51 | Auto E-ink refresh (20; a second one within half a second is left out) and the e-ink refresh gesture (51) ask KompaktOS for its own full refresh (broadcast `com.kompakt.service.action.REFRESH`); elsewhere inkOS's overlay flash as before |
 | `app/src/main/java/com/github/gezimos/inkos/style/SettingsTheme.kt` | 94 | the house side margin on Settings pages (`IoriSettingsLook.ROW_SIDE`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/RecentsFragment.kt` | 671, 672 | Home is left out of its own Recents (671 only gains the `||` for 672) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 156, 169, 464 | the Settings restructure: a route `IoriHomeScreen`, its title, and its page, which is inkOS's own `SettingsHomeContent` |
@@ -174,6 +174,7 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 580 | `IoriSettings.Foot(...)`: Folders and Home lines close the Home screen sub-page |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 669 | the e-ink mode row is not shown on KompaktOS (its Kompakt app owns the modes) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 679, 903, 917, 937, 965, 975, 987, 993, 1147, 1346, 1359, 1657, 1677, 2084 | rows that cycled through their choices in place open a house list (`iori.einkMode`, `iori.choose`): e-ink mode, the alignments, clock format, clock style, date format, notification count, sort order, icon shape, button corners, app name type; each writes what the cycle wrote |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 701 | the E-ink refresh delay row is not shown on KompaktOS, whose own refresh takes no delay |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 772, 773 | not being the default launcher is said in words (`iori_not_default`), not with a star |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 777 | `if (false)` before inkOS's Onboarding row: Run setup again on the top page does it |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 791, 797, 803, 1502, 1939, 1942 | inkOS's words written in code, read from iori strings: the notes on Guide, Restart (this app's name), Exit and UI scale, and the gesture-vs-page row's label and note |

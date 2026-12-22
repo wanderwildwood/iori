@@ -698,7 +698,7 @@ class SettingsFragment : Fragment() {
                     onCheckedChange = { viewModel.setEinkRefreshHomeButtonOnly(it) }
                 )
             }
-            SettingsSelect(
+            if (!com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(requireContext())) SettingsSelect( // iori: KompaktOS's own refresh takes no delay
                 title = stringResource(R.string.eink_refresh_delay), option = "${uiState.einkRefreshDelay} ms", fontSize = titleFontSize,
                 description = stringResource(R.string.desc_eink_interval),
                 onClick = {

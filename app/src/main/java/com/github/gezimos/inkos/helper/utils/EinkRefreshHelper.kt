@@ -17,6 +17,7 @@ object EinkRefreshHelper {
         useActivityRoot: Boolean = false
     ) {
         if (!prefs.einkRefreshEnabled) return
+        if (com.wanderwildwood.iori.IoriKompaktOS.refreshAuto(context)) return // iori: KompaktOS refreshes the panel itself
 
         Handler(Looper.getMainLooper()).post {
             val isDark = prefs.appTheme == Constants.Theme.Dark
