@@ -587,6 +587,12 @@ would set `release.yml` off six times once Actions is on.
 > # Home 1.0.5
 >
 > - **Dialogs in dark mode:** a long dialog, such as Default apps, keeps its whole rounded rim in dark mode. Before, its top and bottom were cut off and the sides ran off the screen.
+>
+> - **Clock:** the time turns with the minute, and at once when the phone's time or time zone changes.
+> - **System font:** Home follows the font the phone is set to, instead of always using Roboto.
+> - **Audio widget:** it can sit under the date line instead of at the bottom.
+> - **Brightness gesture:** the light stays off when automatic brightness is on.
+> - **On KompaktOS:** Auto E-ink refresh uses the phone's own refresh, once for each page, and the guide says where the notifications are. MuditaOS works as before.
 
 ### Release notes, v1.0.4
 
