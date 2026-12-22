@@ -478,7 +478,7 @@ object GuideScreen {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(20.dp.scaled(screenScale))) {
             GuideItem(Icons.Rounded.ArrowUpward, "Swipe Up", "App Drawer — the list of all your apps", titleFontSize, bodyFontSize, screenScale, textColor)
-            GuideItem(Icons.Rounded.ArrowDownward, "Swipe Down", "Simple Tray — Android-style notifications", titleFontSize, bodyFontSize, screenScale, textColor)
+            GuideItem(Icons.Rounded.ArrowDownward, "Swipe Down", com.wanderwildwood.iori.IoriKompaktOS.guideSwipeDown(LocalContext.current, "Simple Tray — Android-style notifications"), titleFontSize, bodyFontSize, screenScale, textColor) // iori: on KompaktOS the swipe is left to the phone's own notifications
             GuideItem(Icons.Rounded.ArrowBack, "Swipe Left", "Letters — cached long-form notifications", titleFontSize, bodyFontSize, screenScale, textColor)
             GuideItem(Icons.Rounded.ArrowForward, "Swipe Right", "Recents — recently used apps", titleFontSize, bodyFontSize, screenScale, textColor)
         }

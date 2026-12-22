@@ -116,7 +116,7 @@ Upstream files change only at the lines below, each marked with `iori:` in a com
 else iori adds is in its own files: `app/iori.gradle`, `app/src/iori/`, `app/src/debug/`
 (debug's manifest overlay), and the new files of the carried commits. A run of changed lines is
 held between `iori: begin` and `iori: end` (written `6-15` below; both ends are markers, and every
-line between them counts as marked). The tree has **215** marker lines.
+line between them counts as marked). The tree has **216** marker lines.
 
 What Home adds to the merged manifest is the two `AndroidManifest.xml` blocks below (four
 permissions; two exported providers and a receiver) and, in debug builds only,
@@ -194,6 +194,7 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/AppsUI.kt` | 36, 1427, 1461 | 11-19 MuditaOS 2.0: the app drawer's long-press menu gains "E-ink mode" above App info, only where `IoriEinkModes` can read the phone's per-app modes; a pick writes the same table Mudita's own E-ink Modes screen uses |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 270 | a press on the clock with no app picked goes to Time, or to the offer to get it (`IoriHandOff.clock`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 291 | the same for the date and Datebook (`IoriHandOff.date`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/GuideScreen.kt` | 481 | the Guide's Swipe Down note on KompaktOS, while that swipe is off: the phone's own notifications (`IoriKompaktOS.guideSwipeDown`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 334 | `IoriLinesAtTop(...)`: the home lines under the date line, when Home lines > Place on home is Top |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 340, 342 | `IoriLinesPlace.appsRoom()` and `appsAlignment()` on the home apps' box: with the lines at the top the apps' last row sits at the bottom |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 386, 387 | `IoriLinesPlace.footMeasured` on the foot column, so the apps know how much room it takes (386 only loses its comma) |

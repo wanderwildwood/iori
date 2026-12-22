@@ -277,6 +277,8 @@
         <item quantity="one">%d update</item>
         <item quantity="other">%d updates</item>
     </plurals>
+    <!-- The Guide's Swipe Down on KompaktOS, where that swipe is off and the phone's own notifications are used -->
+    <string name="iori_guide_swipe_down_kompaktos">The phone\'s own notifications: swipe down from the top edge</string>
     <!-- Where the audio widget sits on home -->
     <string name="iori_player_place">Audio widget position</string>
     <string name="iori_player_place_note">Under the date, the apps stand lower to make room</string>

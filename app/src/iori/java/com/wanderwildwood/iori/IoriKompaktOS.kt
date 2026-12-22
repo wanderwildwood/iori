@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
+import com.github.gezimos.inkos.R
 import com.github.gezimos.inkos.data.Constants
 import com.github.gezimos.inkos.data.Prefs
 
@@ -100,6 +101,17 @@ object IoriKompaktOS {
         }
         own.edit().putBoolean(KEY_DEFAULTS, true).apply()
     }
+
+    /**
+     * The Guide's note on Swipe Down: [usual], inkOS's own, except on KompaktOS while the swipe
+     * is off, as [applyDefaultsOnce] leaves it.
+     */
+    fun guideSwipeDown(context: Context, usual: String): String =
+        if (isKompaktOS(context) && Prefs(context).swipeDownAction == Constants.Action.Disabled) {
+            context.getString(R.string.iori_guide_swipe_down_kompaktos)
+        } else {
+            usual
+        }
 
     /**
      * Whether a restored backup leaves this setting as KompaktOS has it. A backup made on
