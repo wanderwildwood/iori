@@ -1,7 +1,6 @@
 package com.wanderwildwood.iori
 
 import android.content.Context
-import android.content.res.Resources
 import android.provider.Settings
 import android.util.Log
 
@@ -45,7 +44,7 @@ object IoriLight {
     }
 
     /** Whether the phone is setting the light by itself now. */
-    fun isAutomatic(context: Context): Boolean = available && Settings.System.getInt(
+    fun isAutomatic(context: Context): Boolean = available(context) && Settings.System.getInt(
         context.contentResolver,
         Settings.System.SCREEN_BRIGHTNESS_MODE,
         Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
@@ -53,10 +52,12 @@ object IoriLight {
 
     // The system's own switch for the feature. Without it the mode setting has no effect, and a
     // light left to "automatic" would never come back.
-    private val available: Boolean by lazy {
-        val res = Resources.getSystem()
+    // Asked through the app's own resources: Resources.getSystem() leaves out what a phone's
+    // overlay adds after the system has started.
+    private fun available(context: Context): Boolean {
+        val res = context.resources
         val id = res.getIdentifier("config_automatic_brightness_available", "bool", "android")
-        id == 0 || res.getBoolean(id)
+        return id == 0 || res.getBoolean(id)
     }
 
     /** Returns whether the mode was changed. */
