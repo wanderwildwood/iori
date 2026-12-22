@@ -2,7 +2,9 @@ package com.github.gezimos.inkos.helper.utils
 
 import android.content.Context
 import android.widget.Toast
+import com.github.gezimos.inkos.R
 import com.github.gezimos.inkos.data.Prefs
+import com.wanderwildwood.iori.IoriLight
 import androidx.core.net.toUri
 
 object BrightnessHelper {
@@ -29,7 +31,8 @@ object BrightnessHelper {
                 android.provider.Settings.System.SCREEN_BRIGHTNESS
             )
 
-            val isDimmed = currentSystemBrightness <= 1
+            // iori: a low level that automatic brightness chose is not a light switched off
+            val isDimmed = currentSystemBrightness <= 1 && !IoriLight.isAutomatic(context)
 
             if (isDimmed) {
                 val savedBrightness = if (prefs.brightnessLevel > 0) {
@@ -38,8 +41,11 @@ object BrightnessHelper {
                     prefs.lastBrightnessLevel.coerceIn(1, 255)
                 }
 
+                // iori: back to automatic if it was on; the phone then picks the level itself
+                val automatic = IoriLight.comingBack(context)
+
                 // Set system brightness
-                android.provider.Settings.System.putInt(
+                if (!automatic) android.provider.Settings.System.putInt(
                     contentResolver,
                     android.provider.Settings.System.SCREEN_BRIGHTNESS,
                     savedBrightness
@@ -53,12 +59,14 @@ object BrightnessHelper {
                 params.screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
                 window.attributes = params
 
-                Toast.makeText(context, "Brightness restored to $savedBrightness", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, if (automatic) context.getString(R.string.iori_light_automatic) else "Brightness restored to $savedBrightness", Toast.LENGTH_SHORT).show()
             } else {
-                if (currentSystemBrightness > 0) {
+                if (currentSystemBrightness > 1) { // iori: 1 is "off", reached here only under automatic
                     prefs.lastBrightnessLevel = currentSystemBrightness
                 }
                 prefs.brightnessLevel = 0  // Mark as off in prefs
+
+                val automatic = IoriLight.goingOff(context) // iori: pause automatic first, or it turns the light up again
 
                 // Dim the screen to minimum
                 android.provider.Settings.System.putInt(
@@ -72,7 +80,7 @@ object BrightnessHelper {
                 params.screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
                 window.attributes = params
 
-                Toast.makeText(context, "Brightness dimmed (saved: $currentSystemBrightness)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, if (automatic) context.getString(R.string.iori_light_off) else "Brightness dimmed (saved: $currentSystemBrightness)", Toast.LENGTH_SHORT).show()
             }
     } catch (_: android.provider.Settings.SettingNotFoundException) {
             // Fallback if system brightness can't be read
@@ -90,6 +98,7 @@ object BrightnessHelper {
         val clampedLevel = level.coerceIn(0, 255)
         return try {
             val writeVal = if (clampedLevel == 0) 1 else clampedLevel
+            IoriLight.beforeLevel(context, writeVal) // iori: off pauses automatic, a level resumes it
             val success = android.provider.Settings.System.putInt(
                 context.contentResolver,
                 android.provider.Settings.System.SCREEN_BRIGHTNESS,

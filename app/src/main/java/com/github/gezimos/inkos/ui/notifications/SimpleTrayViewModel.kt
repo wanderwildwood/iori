@@ -310,6 +310,7 @@ class SimpleTrayViewModel(application: Application) : AndroidViewModel(applicati
                     prefs.lastBrightnessLevel = v
                 }
                 if (Settings.System.canWrite(appContext)) {
+                    com.wanderwildwood.iori.IoriLight.beforeLevel(appContext, writeVal) // iori: off pauses automatic, a level resumes it
                     try { Settings.System.putInt(appContext.contentResolver, Settings.System.SCREEN_BRIGHTNESS, writeVal) } catch (_: Exception) {}
                 }
                 _brightnessLevel.value = v

@@ -1643,6 +1643,7 @@ fun SimpleTrayScreen(
                 prefs.lastBrightnessLevel = systemValue
             }
             if (Settings.System.canWrite(ctx)) {
+                com.wanderwildwood.iori.IoriLight.beforeLevel(ctx, systemValue) // iori: off pauses automatic, a level resumes it
                 try {
                     Settings.System.putInt(ctx.contentResolver, Settings.System.SCREEN_BRIGHTNESS, systemValue)
                 } catch (_: Exception) {}
@@ -1842,6 +1843,11 @@ fun SimpleTrayScreen(
             }
             0f
         } else {
+            // iori: back to automatic if it was on; the phone then picks the level itself
+            if (com.wanderwildwood.iori.IoriLight.comingBack(ctx)) {
+                prefs.brightnessLevel = prefs.lastBrightnessLevel
+                return true
+            }
             val savedPref = prefs.lastBrightnessLevel.coerceIn(2, 255)
             kotlin.math.sqrt((savedPref / 255f).coerceIn(0f, 1f))
         }
