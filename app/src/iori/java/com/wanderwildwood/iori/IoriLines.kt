@@ -88,8 +88,16 @@ object IoriLinesPlace {
         atTop = top
     }
 
+    /** Whether the apps stand on the foot: something of ours is, or can come, under the date line. */
     @Composable
-    fun appsAlignment(): Alignment = if (top(LocalContext.current)) Alignment.BottomCenter else Alignment.Center
+    private fun appsStand(player: Boolean): Boolean {
+        val context = LocalContext.current
+        return top(context) || (player && IoriPlayerPlace.top(context))
+    }
+
+    /** [player]: the audio widget is switched on. */
+    @Composable
+    fun appsAlignment(player: Boolean): Alignment = if (appsStand(player)) Alignment.BottomCenter else Alignment.Center
 
     private var footPx by mutableStateOf(0)
 
@@ -108,14 +116,15 @@ object IoriLinesPlace {
      */
     @Composable
     fun PlayerRoom(playerAway: Boolean) {
-        if (!playerAway || !top(LocalContext.current)) return
+        val context = LocalContext.current
+        if (!playerAway || !top(context) || IoriPlayerPlace.top(context)) return
         Spacer(Modifier.height(16.dp.scaled(rememberScreenScale()) + 46.dp))
     }
 
     /** Room left under the apps for what is at the foot. */
     @Composable
-    fun appsRoom(): Modifier =
-        if (!top(LocalContext.current)) Modifier
+    fun appsRoom(player: Boolean): Modifier =
+        if (!appsStand(player)) Modifier
         else Modifier.padding(bottom = with(androidx.compose.ui.platform.LocalDensity.current) { footPx.toDp() })
 }
 

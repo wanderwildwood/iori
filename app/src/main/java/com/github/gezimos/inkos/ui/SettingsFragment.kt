@@ -996,6 +996,16 @@ class SettingsFragment : Fragment() {
             SettingsSwitch(text = stringResource(R.string.show_audio_widget), fontSize = titleFontSize,
                 description = stringResource(R.string.desc_audio_widget),
                 defaultState = homeUiState.showAudioWidget, onCheckedChange = { viewModel.setShowAudioWidget(it) })
+            // iori: begin: where the player sits
+            if (homeUiState.showAudioWidget) {
+                val playerPlaces = listOf(stringResource(R.string.iori_player_bottom), stringResource(R.string.iori_player_under_date))
+                val playerPlace = if (com.wanderwildwood.iori.IoriPlayerPlace.top(requireContext())) 1 else 0
+                SettingsSelect(title = stringResource(R.string.iori_player_place),
+                    option = playerPlaces[playerPlace],
+                    description = stringResource(R.string.iori_player_place_note),
+                    fontSize = titleFontSize, onClick = { dialogBuilder.iori.choose(getString(R.string.iori_player_place), playerPlaces, playerPlace) { com.wanderwildwood.iori.IoriPlayerPlace.set(requireContext(), it == 1) } })
+            }
+            // iori: end
             val bottomWidgetLabels = listOf(
                 stringResource(R.string.bottom_widget_disabled), stringResource(R.string.bottom_widget_quote),
                 stringResource(R.string.bottom_widget_events), stringResource(R.string.bottom_widget_android),

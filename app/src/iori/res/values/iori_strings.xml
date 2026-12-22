@@ -277,4 +277,9 @@
         <item quantity="one">%d update</item>
         <item quantity="other">%d updates</item>
     </plurals>
+    <!-- Where the audio widget sits on home -->
+    <string name="iori_player_place">Audio widget position</string>
+    <string name="iori_player_place_note">Under the date, the apps stand lower to make room</string>
+    <string name="iori_player_bottom">Bottom</string>
+    <string name="iori_player_under_date">Under the date</string>
 </resources>

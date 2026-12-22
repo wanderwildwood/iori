@@ -331,15 +331,32 @@ fun HomeUI(
             )
         }
 
-        com.wanderwildwood.iori.IoriLinesAtTop(state, showEditMode, Modifier.align(Alignment.TopCenter).offset(y = topOffset + headerHeightDp).padding(horizontal = 32.dp.scaled(screenScale))) // iori: home lines under the date line, when they are set to the top
+        // iori: begin: under the date line, the player and the home lines, whichever are set to the top
+        val playerAtTop = com.wanderwildwood.iori.IoriPlayerPlace.top(LocalContext.current)
+        Column(modifier = Modifier.align(Alignment.TopCenter).offset(y = topOffset + headerHeightDp).padding(horizontal = 32.dp.scaled(screenScale)).fillMaxWidth()) {
+            if (state.showMediaWidget && state.mediaInfo != null && playerAtTop) {
+                Spacer(modifier = Modifier.height(16.dp.scaled(screenScale)))
+                HomeMediaWidget(
+                    state = state,
+                    callbacks = callbacks,
+                    selectedButtonIndex = if (showDpadMode && focusZone == FocusZone.MEDIA_WIDGET) selectedMediaButton else null,
+                    showTextIslands = state.textIslands,
+                    textIslandsInverted = state.textIslandsInverted,
+                    textIslandsShape = state.textIslandsShape,
+                    showEditMode = showEditMode
+                )
+            }
+            com.wanderwildwood.iori.IoriLinesAtTop(state, showEditMode, Modifier)
+        }
+        // iori: end
 
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 32.dp.scaled(screenScale))
-                .then(com.wanderwildwood.iori.IoriLinesPlace.appsRoom()) // iori: with the lines at the top the apps stand on what is at the foot
+                .then(com.wanderwildwood.iori.IoriLinesPlace.appsRoom(state.showMediaWidget)) // iori: with the lines at the top the apps stand on what is at the foot
                 .align(Alignment.Center),
-            contentAlignment = com.wanderwildwood.iori.IoriLinesPlace.appsAlignment() // iori: and their last row sits at the bottom
+            contentAlignment = com.wanderwildwood.iori.IoriLinesPlace.appsAlignment(state.showMediaWidget) // iori: and their last row sits at the bottom
         ) {
             HomeAppsPager(
                 state = state,
@@ -388,7 +405,7 @@ fun HomeUI(
             horizontalAlignment = alignment,
             verticalArrangement = Arrangement.Bottom
         ) {
-            if (state.showMediaWidget && state.mediaInfo != null) {
+            if (state.showMediaWidget && state.mediaInfo != null && !playerAtTop) { // iori: or under the date line, above
                 Spacer(modifier = Modifier.height(16.dp.scaled(screenScale)))
                 HomeMediaWidget(
                     state = state,
