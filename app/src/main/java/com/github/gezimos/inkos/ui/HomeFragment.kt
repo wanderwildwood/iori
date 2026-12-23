@@ -525,12 +525,11 @@ class HomeFragmentCompose : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.isinkosDefault()
-        viewModel.refreshHomeAppsUiState(requireContext())
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
-                NotificationManager.getInstance(requireContext()).notificationInfoState.collect { _ ->
-                    // Refresh home apps to update notification badges
-                    viewModel.refreshHomeAppsUiState(requireContext())
+                viewModel.refreshHomeAppsUiState(requireContext()) // iori: the lines are built once each time home comes up, not twice
+                NotificationManager.getInstance(requireContext()).notificationInfoState.collect { info -> // iori: with the next line
+                    viewModel.updateHomeNotifications(info) // iori: only the lines whose notifications changed, not all of them
                 }
             }
         }

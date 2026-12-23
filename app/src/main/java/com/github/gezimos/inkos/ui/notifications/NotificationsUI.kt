@@ -1843,11 +1843,12 @@ fun SimpleTrayScreen(
             }
             0f
         } else {
-            // iori: back to automatic if it was on; the phone then picks the level itself
+            // iori: begin: back to automatic if it was on; the phone then picks the level itself
             if (com.wanderwildwood.iori.IoriLight.comingBack(ctx)) {
                 prefs.brightnessLevel = prefs.lastBrightnessLevel
                 return true
             }
+            // iori: end
             val savedPref = prefs.lastBrightnessLevel.coerceIn(2, 255)
             kotlin.math.sqrt((savedPref / 255f).coerceIn(0f, 1f))
         }

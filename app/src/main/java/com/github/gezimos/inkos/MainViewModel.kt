@@ -1072,7 +1072,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // ================================================================================
     // ================================================================================
 
-    // iori: the system's own minute tick, not a loop of 60 s waits: a loop runs up to a minute late
+    // iori: begin: the system's own minute tick, not a loop of 60 s waits: a loop runs up to a minute late
     // (and drifts again after each sleep). Quiet while the screen is off; onResume catches up.
     // ACTION_TIME_CHANGED is also sent when the phone's 12/24-hour setting changes.
     private val clockReceiver = object : android.content.BroadcastReceiver() {
@@ -1092,6 +1092,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         appContext.unregisterReceiver(clockReceiver)
         super.onCleared()
     }
+    // iori: end
 
     private fun updateClockState() {
         // clockMode: 0=System, 1=Force24, 2=Force12
@@ -1267,6 +1268,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             loadEvents(context)
         }
     }
+
+    // iori: begin: a notification that comes or goes changes its own line only; nothing else is read again
+    fun updateHomeNotifications(info: Map<String, NotificationManager.NotificationInfo>) {
+        val now = _homeUiState.value.homeApps
+        val next = com.wanderwildwood.iori.IoriHomeLines.withNotifications(now, info)
+        if (next !== now) _homeUiState.value = _homeUiState.value.copy(homeApps = next)
+    }
+    // iori: end
 
     private fun refreshAudioWidgetState(context: Context) {
         try {

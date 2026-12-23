@@ -116,7 +116,7 @@ Upstream files change only at the lines below, each marked with `iori:` in a com
 else iori adds is in its own files: `app/iori.gradle`, `app/src/iori/`, `app/src/debug/`
 (debug's manifest overlay), and the new files of the carried commits. A run of changed lines is
 held between `iori: begin` and `iori: end` (written `6-15` below; both ends are markers, and every
-line between them counts as marked). The tree has **216** marker lines.
+line between them counts as marked). The tree has **245** marker lines.
 
 What Home adds to the merged manifest is the two `AndroidManifest.xml` blocks below (four
 permissions; two exported providers and a receiver) and, in debug builds only,
@@ -148,6 +148,8 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 518 | the first run is opened only when it is not already in the restored back stack (`IoriFirstRun.notShown`): a font, size or language change, or the process ended while away in Android's settings, put a second copy on top, and FINISH then landed on page 1 of the one underneath |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 519 | on a first run, inkOS's e-ink Light theme is not set where the system has a dark setting (`IoriDark.systemHasDarkSetting`): Home took the system's at line 468 |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 645 | `IoriDark.systemChanged(...)` in `onConfigurationChanged`: the system's dark setting changed while Home was up, and Home turns with it |
+| `app/src/main/java/com/github/gezimos/inkos/MainViewModel.kt` | 1075-1095 | the clock turns with the system's minute tick, and at once when the time or the zone changes |
+| `app/src/main/java/com/github/gezimos/inkos/MainViewModel.kt` | 1272-1278 | `updateHomeNotifications`: a notification changes its own home line only (`IoriHomeLines`) |
 | `app/src/main/java/com/github/gezimos/inkos/data/Constants.kt` | 377, 408, 424, 452 | 19 Nov: no Hoog font. The `FontFamily.Hoog` entry and its three `when` branches are each replaced by a marker comment; a stored `Hoog` is made Public Sans at each start by `IoriRemoved.migrate`, called from `Iori.guardCrashes` |
 | `app/src/main/java/com/github/gezimos/inkos/data/Migration.kt` | 8 | migrations run on `UPSTREAM_VERSION_CODE`, so upstream's thresholds still fire; the write-back at the end of the same function stores that value |
 | `app/src/main/java/com/github/gezimos/inkos/data/Migration.kt` | 152 | migrated internal slots point at `BuildConfig.APPLICATION_ID`, not `app.inkos` |
@@ -159,10 +161,13 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/helper/EditModeHelper.kt` | 992 | Edit mode → Background → Theme Mode is hidden where the system has a dark setting |
 | `app/src/main/java/com/github/gezimos/inkos/helper/IconUtility.kt` | 280 | `isSyntheticPackage` accepts Home's package, and `app.inkos` only when this build is inkOS, so the real inkOS beside it is an ordinary app |
 | `app/src/main/java/com/github/gezimos/inkos/helper/SearchHelper.kt` | 585 | a contact opens in Contacts (enishi) first, inkOS's chooser if that fails |
+| `app/src/main/java/com/github/gezimos/inkos/helper/SystemUtils.kt` | 483, 485 | System font: the font the phone is set to |
 | `app/src/main/java/com/github/gezimos/inkos/helper/WallpaperUtility.kt` | 27 | 19 Nov: the fourteen picture wallpapers are gone from `PRESET_WALLPAPERS`; one marker comment stands for the fourteen lines. White, Black and the generated patterns stay |
-| `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 17 | the brightness-gesture toast, written in code, through `IoriNames.named` |
+| `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 5, 7, 34, 35, 44, 45, 48, 62, 64, 69, 83, 101 | the brightness gesture pauses automatic brightness and brings it back (`IoriLight`) |
+| `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 19 | the brightness-gesture toast, written in code, through `IoriNames.named` |
 | `app/src/main/java/com/github/gezimos/inkos/helper/utils/EinkRefreshHelper.kt` | 20, 51 | Auto E-ink refresh (20; a second one within half a second is left out) and the e-ink refresh gesture (51) ask KompaktOS for its own full refresh (broadcast `com.kompakt.service.action.REFRESH`); elsewhere inkOS's overlay flash as before |
 | `app/src/main/java/com/github/gezimos/inkos/style/SettingsTheme.kt` | 94 | the house side margin on Settings pages (`IoriSettingsLook.ROW_SIDE`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/HomeFragment.kt` | 530, 531, 532 | the home lines are built once each time home comes up, and a notification changes only its own |
 | `app/src/main/java/com/github/gezimos/inkos/ui/RecentsFragment.kt` | 671, 672 | Home is left out of its own Recents (671 only gains the `||` for 672) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 156, 169, 464 | the Settings restructure: a route `IoriHomeScreen`, its title, and its page, which is inkOS's own `SettingsHomeContent` |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 167, 168 | the About and Extras page titles read from strings (`iori_upstream_about_title`, `extra_features`) |
@@ -173,38 +178,40 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 572 | `if (false)` before inkOS's own About row; its page (gezimos's credits and links, untouched) opens from a row of About Home |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 580 | `IoriSettings.Foot(...)`: Folders and Home lines close the Home screen sub-page |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 669 | the e-ink mode row is not shown on KompaktOS (its Kompakt app owns the modes) |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 679, 903, 917, 937, 965, 975, 987, 993, 1147, 1346, 1359, 1657, 1677, 2084 | rows that cycled through their choices in place open a house list (`iori.einkMode`, `iori.choose`): e-ink mode, the alignments, clock format, clock style, date format, notification count, sort order, icon shape, button corners, app name type; each writes what the cycle wrote |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 679, 903, 917, 937, 965, 975, 987, 993, 1157, 1356, 1369, 1667, 1687, 2094 | rows that cycled through their choices in place open a house list (`iori.einkMode`, `iori.choose`): e-ink mode, the alignments, clock format, clock style, date format, notification count, sort order, icon shape, button corners, app name type; each writes what the cycle wrote |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 701 | the E-ink refresh delay row is not shown on KompaktOS, whose own refresh takes no delay |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 772, 773 | not being the default launcher is said in words (`iori_not_default`), not with a star |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 777 | `if (false)` before inkOS's Onboarding row: Run setup again on the top page does it |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 791, 797, 803, 1502, 1939, 1942 | inkOS's words written in code, read from iori strings: the notes on Guide, Restart (this app's name), Exit and UI scale, and the gesture-vs-page row's label and note |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 838, 846, 854, 862, 1334, 2067, 2075, 2078, 2089, 2096, 2103, 2113, 2126, 2136 | text sizes and gaps carry their unit ("sp", "dp"; `IoriSettingsLook.sp`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 791, 797, 803, 1512, 1949, 1952 | inkOS's words written in code, read from iori strings: the notes on Guide, Restart (this app's name), Exit and UI scale, and the gesture-vs-page row's label and note |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 838, 846, 854, 862, 1344, 2077, 2085, 2088, 2099, 2106, 2113, 2123, 2136, 2146 | text sizes and gaps carry their unit ("sp", "dp"; `IoriSettingsLook.sp`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 986 | a note that only repeated its label is left out |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1200 | the widget height with a spaced "dp" |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1504 | UI scale opens `iori.uiScale`, a house list, in place of inkOS's own sheet |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1575 | `if (false)` before inkOS's Theme mode row in Look & feel: the one dark switch is Dark mode at the top of Settings |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1868, 1878, 1890, 1902, 1927, 1946, 1958 | no gesture-number marks on the Gestures rows |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1940 | no "Read more" on the gesture-vs-page row; the row opens the explanation |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2010, 2027, 2117, 2382 | rows and headings that repeated each other are named apart (Fonts › One font everywhere; Letters window › Window title, Show the window) |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2014 | "Reset all" at the house floor size |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2121, 2151, 2152 | fonts by the font list's own name, on their own line, not cut at 12 |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2303 | before notification access opens, while it is off: the restricted-settings toast, as in ContextExtensions |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2355, 2373, 2389, 2404 | allowlists read "All apps" or "12 apps" (inkOS lets every app through while a list is empty), the character limit "20 characters" |
-| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2387, 2388, 2390 | Clear when app opens and the Letters allowlist are hidden while the Letters window is off |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 999-1008 | Player > Place: at the foot or under the date line (`IoriPlayerPlace`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1210 | the widget height with a spaced "dp" |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1514 | UI scale opens `iori.uiScale`, a house list, in place of inkOS's own sheet |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1585 | `if (false)` before inkOS's Theme mode row in Look & feel: the one dark switch is Dark mode at the top of Settings |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1878, 1888, 1900, 1912, 1937, 1956, 1968 | no gesture-number marks on the Gestures rows |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1950 | no "Read more" on the gesture-vs-page row; the row opens the explanation |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2020, 2037, 2127, 2392 | rows and headings that repeated each other are named apart (Fonts › One font everywhere; Letters window › Window title, Show the window) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2024 | "Reset all" at the house floor size |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2131, 2161, 2162 | fonts by the font list's own name, on their own line, not cut at 12 |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2313 | before notification access opens, while it is off: the restricted-settings toast, as in ContextExtensions |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2365, 2383, 2399, 2414 | allowlists read "All apps" or "12 apps" (inkOS lets every app through while a list is empty), the character limit "20 characters" |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2397, 2398, 2400 | Clear when app opens and the Letters allowlist are hidden while the Letters window is off |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/AppsUI.kt` | 36, 1427, 1461 | 11-19 MuditaOS 2.0: the app drawer's long-press menu gains "E-ink mode" above App info, only where `IoriEinkModes` can read the phone's per-app modes; a pick writes the same table Mudita's own E-ink Modes screen uses |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 270 | a press on the clock with no app picked goes to Time, or to the offer to get it (`IoriHandOff.clock`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 291 | the same for the date and Datebook (`IoriHandOff.date`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GuideScreen.kt` | 481 | the Guide's Swipe Down note on KompaktOS, while that swipe is off: the phone's own notifications (`IoriKompaktOS.guideSwipeDown`) |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 334 | `IoriLinesAtTop(...)`: the home lines under the date line, when Home lines > Place on home is Top |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 340, 342 | `IoriLinesPlace.appsRoom()` and `appsAlignment()` on the home apps' box: with the lines at the top the apps' last row sits at the bottom |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 386, 387 | `IoriLinesPlace.footMeasured` on the foot column, so the apps know how much room it takes (386 only loses its comma) |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 403 | `IoriLinesPlace.PlayerRoom(...)`: with the lines at the top and the media widget on, the player's room stays at the foot while nothing plays |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 405 | `IoriLines(state, showEditMode)`, after the media widget, before the bottom widget |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3146 | the home player has no outline round it |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3162 | the player's icon tile is a square with 8 dp round corners, the Kompakt app icon's shape |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3183-3190 | the player's highlight follows the tile's shape (`drawRoundRect` in place of `drawCircle`) |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3604 | the placeholder icon uses Home's own package |
-| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 4698 | `if (false)` before the pinch menu's About: About Home is in Settings |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 334-351 | under the date line: the player when Player > Place is Top, and `IoriLinesAtTop(...)`, the home lines when Home lines > Place on home is Top |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 357, 359 | `IoriLinesPlace.appsRoom()` and `appsAlignment()` on the home apps' box: with the lines at the top the apps' last row sits at the bottom |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 403, 404 | `IoriLinesPlace.footMeasured` on the foot column, so the apps know how much room it takes (386 only loses its comma) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 408 | the player at the foot only when its place is the foot |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 420 | `IoriLinesPlace.PlayerRoom(...)`: with the lines at the top and the media widget on, the player's room stays at the foot while nothing plays |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 422 | `IoriLines(state, showEditMode)`, after the media widget, before the bottom widget |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3163 | the home player has no outline round it |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3179 | the player's icon tile is a square with 8 dp round corners, the Kompakt app icon's shape |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3200-3207 | the player's highlight follows the tile's shape (`drawRoundRect` in place of `drawCircle`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 3621 | the placeholder icon uses Home's own package |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/HomeUI.kt` | 4715 | `if (false)` before the pinch menu's About: About Home is in Settings |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/OnboardingScreen.kt` | 79 | the first run is `IoriFirstRun.Show`, Home's own pages; upstream's `OnboardingScreen.Show` is untouched and not called (see Shadowed upstream code) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/SettingsComposable.kt` | 55, 56 | imports of `IoriSettingsLook` and `settingsRow` |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/SettingsComposable.kt` | 207, 428, 497, 575 | the house row spacing |
@@ -231,6 +238,9 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/dialogs/ComposeDialogManager.kt` | 425 | `dismissAll` also closes a house dialog |
 | `app/src/main/java/com/github/gezimos/inkos/ui/notifications/LettersFragment.kt` | 305 | the notification-access message reads `perm_notification_body` (upstream's same words), which iori overrides |
 | `app/src/main/java/com/github/gezimos/inkos/ui/notifications/NotificationsUI.kt` | 400 | the same, in Notifications |
+| `app/src/main/java/com/github/gezimos/inkos/ui/notifications/NotificationsUI.kt` | 1646 | the tray slider and automatic brightness (`IoriLight`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/notifications/NotificationsUI.kt` | 1846-1851 | the tray light switch and automatic brightness (`IoriLight`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/notifications/SimpleTrayViewModel.kt` | 313 | the same for the tray's own level (`IoriLight`) |
 | `app/src/main/java/com/github/gezimos/inkos/widget/QuoteWidget.kt` | 95 | 19 Nov: the quote widget's `"Hoog" -> Monospace` mapping, replaced by a marker comment |
 | `app/src/main/res/values/strings.xml` | 274 | 19 Nov: `settings_font_hoog` removed; the XML comment in its place carries the marker |
 | `app/src/main/res/xml/backup_rules.xml` | 2 | 19 Nov audit: Android's own backup (up to Android 11) takes nothing of Home's; the whole file is replaced (its other lines are in the carried table) |

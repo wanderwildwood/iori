@@ -482,5 +482,5 @@ fun isSystemInDarkMode(context: Context): Boolean {
 
 // iori: the font the phone is set to, not a Roboto file. Not Typeface.DEFAULT itself, which inkOS
 // tries to replace with Home's own font at start (TypefaceUtil).
-fun getTrueSystemFont(): Typeface = Typeface.defaultFromStyle(Typeface.NORMAL)
+fun getTrueSystemFont(): Typeface = Typeface.defaultFromStyle(Typeface.NORMAL) // iori: as above
 
