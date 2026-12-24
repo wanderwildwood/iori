@@ -6,7 +6,6 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import com.github.gezimos.inkos.R
@@ -19,7 +18,7 @@ import com.github.gezimos.inkos.data.Prefs
  *
  * What KompaktOS does that Home meets (read from its source, 1.2, 11-20):
  * - Its Kompakt app (package com.kompakt.service) owns the e-ink modes, the phone's and each
- *   app's, and gives other apps no way to set them. So Home sends people there.
+ *   app's, and gives other apps no way to set them. So Home offers none there.
  * - It answers an exported broadcast, com.kompakt.service.action.REFRESH, with a real full
  *   refresh of the panel, the same one as holding Home.
  * - Its notification shade is pulled from the top; its install notes ask launchers to leave
@@ -32,11 +31,7 @@ object IoriKompaktOS {
     private const val ACTION_REFRESH = "com.kompakt.service.action.REFRESH"
     private const val KEY_DEFAULTS = "iori_kompaktos_defaults"
 
-    /** Two automatic refreshes asked for within this time are one. */
-    private const val REFRESH_GAP_MS = 500L
-
     @Volatile private var known: Boolean? = null
-    @Volatile private var lastRefresh = 0L
 
     /** Whether this phone runs KompaktOS: its Kompakt app is installed. */
     fun isKompaktOS(context: Context): Boolean = known ?: try {
@@ -51,7 +46,6 @@ object IoriKompaktOS {
         if (!isKompaktOS(context)) return false
         return try {
             context.sendBroadcast(Intent(ACTION_REFRESH).setPackage(SERVICE_PACKAGE))
-            lastRefresh = SystemClock.elapsedRealtime()
             true
         } catch (e: Exception) {
             Log.w(TAG, "refresh broadcast failed", e)
@@ -60,32 +54,25 @@ object IoriKompaktOS {
     }
 
     /**
-     * The same for Auto E-ink refresh. Going home asks more than once (the page change, the Home
-     * press, the resume), and the panel would flash each time, so one that comes right after
-     * another is left out. The gesture asks [refresh] and is never left out. False where there
-     * is no KompaktOS.
+     * Pulls down KompaktOS's own notifications, wherever inkOS would open its Simple Tray (a
+     * gesture, the count on home, the widget, the shortcut). False where there is no KompaktOS,
+     * or it would not open, and then the tray opens as before.
      */
-    fun refreshAuto(context: Context): Boolean {
+    fun openShade(context: Context): Boolean {
         if (!isKompaktOS(context)) return false
-        if (justRefreshed(SystemClock.elapsedRealtime(), lastRefresh)) return true
-        return refresh(context)
-    }
-
-    /** Both in milliseconds since the phone started; [last] is 0 before the first refresh. */
-    internal fun justRefreshed(now: Long, last: Long): Boolean =
-        last > 0L && now - last < REFRESH_GAP_MS
-
-    /** Opens the Kompakt app, where the e-ink modes are. */
-    fun openKompaktApp(context: Context): Boolean {
-        val intent = context.packageManager.getLaunchIntentForPackage(SERVICE_PACKAGE) ?: return false
         return try {
-            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            val bar = context.getSystemService("statusbar") ?: return false
+            Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(bar)
             true
         } catch (e: Exception) {
-            Log.w(TAG, "could not open the Kompakt app", e)
+            Log.w(TAG, "could not open the notifications", e)
             false
         }
     }
+
+    /** What inkOS's Simple Tray is called: "Notifications" on KompaktOS, where [openShade] opens those; else [usual]. */
+    fun trayName(context: Context, usual: Int): String =
+        context.getString(if (isKompaktOS(context)) R.string.iori_notifications else usual)
 
     /**
      * Once per install, on KompaktOS: the real status bar on, and the swipe down left to the
@@ -104,10 +91,10 @@ object IoriKompaktOS {
 
     /**
      * The Guide's note on Swipe Down: [usual], inkOS's own, except on KompaktOS while the swipe
-     * is off, as [applyDefaultsOnce] leaves it.
+     * is off, as [applyDefaultsOnce] leaves it, or opens the phone's own notifications.
      */
     fun guideSwipeDown(context: Context, usual: String): String =
-        if (isKompaktOS(context) && Prefs(context).swipeDownAction == Constants.Action.Disabled) {
+        if (isKompaktOS(context) && Prefs(context).swipeDownAction in listOf(Constants.Action.Disabled, Constants.Action.OpenSimpleTray)) {
             context.getString(R.string.iori_guide_swipe_down_kompaktos)
         } else {
             usual

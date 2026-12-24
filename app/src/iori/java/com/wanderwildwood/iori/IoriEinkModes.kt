@@ -17,9 +17,9 @@ import com.github.gezimos.inkos.helper.device.DeviceHelper
  * back to the phone's default, here or there.
  *
  * On MuditaOS 2.0 the row sets the mode here. KompaktOS has no meink service: its modes live in
- * its Kompakt app, which takes no mode from another app, so there the row opens the Kompakt app.
- * Plain Android has neither, and MuditaOS before 2.0 has no per-app calls: wherever the read
- * fails and there is no KompaktOS, the menu row is simply not there.
+ * its Kompakt app, which takes no mode from another app, so the row is not there. Plain Android
+ * has neither, and MuditaOS before 2.0 has no per-app calls: wherever the read fails, the menu
+ * row is not there either.
  */
 object IoriEinkModes {
     private const val TAG = "IoriEinkModes"
@@ -99,16 +99,12 @@ object IoriEinkModes {
         }
     }
 
-    /** Whether the menu offers the row: per-app modes exist on this phone. */
+    /** Whether the menu offers the row: per-app modes exist on this phone, and KompaktOS does not have them in its own Kompakt app. */
     fun offered(context: Context, pkg: String): Boolean =
-        pkg.isNotEmpty() && (IoriKompaktOS.isKompaktOS(context) || get(pkg) != null)
+        pkg.isNotEmpty() && !IoriKompaktOS.isKompaktOS(context) && get(pkg) != null
 
     /** The list of modes for [pkg], its own one ticked; a pick is written at once. */
     fun choose(context: Context, pkg: String, title: String) {
-        if (IoriKompaktOS.isKompaktOS(context)) {
-            IoriKompaktOS.openKompaktApp(context)
-            return
-        }
         val activity = context.activity() ?: return
         val current = get(pkg) ?: return
         val dialogs = IoriDialogs(activity) {}

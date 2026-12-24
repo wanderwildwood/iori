@@ -90,7 +90,7 @@ object GestureHelper {
                 fragment?.findNavController()?.navigate(R.id.recentsFragment)
             }
             Action.OpenSimpleTray -> {
-                fragment?.findNavController()?.navigate(R.id.simpleTrayFragment)
+                if (!com.wanderwildwood.iori.IoriKompaktOS.openShade(context)) fragment?.findNavController()?.navigate(R.id.simpleTrayFragment) // iori: KompaktOS: its own notifications
             }
             Action.OpenHub -> {
                 fragment?.findNavController()?.navigate(R.id.hubFragment)

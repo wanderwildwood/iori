@@ -636,7 +636,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putInt(NOTIFICATIONS_PER_PAGE, value.coerceIn(1, 5)) }
 
     var edgeSwipeBackEnabled: Boolean
-        get() = prefs.getBoolean(EDGE_SWIPE_BACK_ENABLED, true)
+        get() = !com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(context) && prefs.getBoolean(EDGE_SWIPE_BACK_ENABLED, true) // iori: KompaktOS has its own ways back
         set(value) {
             prefs.edit { putBoolean(EDGE_SWIPE_BACK_ENABLED, value) }
             try { _edgeSwipeBackEnabledFlow.value = value } catch (e: Exception) { Log.w("Prefs", "edgeSwipeBackEnabledFlow update failed", e) }
@@ -651,7 +651,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putBoolean("show_notification_sender_full_name", value) }
 
     var einkRefreshEnabled: Boolean
-        get() = prefs.getBoolean(EINK_REFRESH_ENABLED, false)
+        get() = !com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(context) && prefs.getBoolean(EINK_REFRESH_ENABLED, false) // iori: KompaktOS refreshes the panel itself
         set(value) = prefs.edit { putBoolean(EINK_REFRESH_ENABLED, value) }
 
     var einkRefreshHomeButtonOnly: Boolean
@@ -1794,7 +1794,7 @@ class Prefs(val context: Context) {
 
     // Per-app allowlist for SimpleTray notifications
     var allowedSimpleTrayApps: MutableSet<String>
-        get() = prefs.getStringSet("allowed_simple_tray_apps", mutableSetOf())
+        get() = if (com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(context)) mutableSetOf() else prefs.getStringSet("allowed_simple_tray_apps", mutableSetOf()) // iori: no tray on KompaktOS, so no list of its apps: every app counts
             ?: mutableSetOf()
         set(value) = prefs.edit { putStringSet("allowed_simple_tray_apps", value) }
 

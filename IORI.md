@@ -116,7 +116,7 @@ Upstream files change only at the lines below, each marked with `iori:` in a com
 else iori adds is in its own files: `app/iori.gradle`, `app/src/iori/`, `app/src/debug/`
 (debug's manifest overlay), and the new files of the carried commits. A run of changed lines is
 held between `iori: begin` and `iori: end` (written `6-15` below; both ends are markers, and every
-line between them counts as marked). The tree has **245** marker lines.
+line between them counts as marked). The tree has **260** marker lines.
 
 What Home adds to the merged manifest is the two `AndroidManifest.xml` blocks below (four
 permissions; two exported providers and a receiver) and, in debug builds only,
@@ -142,6 +142,7 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/common/ContextExtensions.kt` | 200 | before Accessibility opens: where Android 13+ blocks an app installed from a file, a toast says how to allow restricted settings (`IoriKompaktOS.restrictedBlocked`) |
 | `app/src/main/java/com/github/gezimos/common/CrashHandler.kt` | 30, 33, 34, 157 | 19 Nov audit: `logUserAction` keeps nothing, and the crash report has no "Recent User Actions" section. inkOS's callers log each app and shortcut opened from home (package, shortcut id, time), which went into the report emailed to the developer; the callers are left as they are |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 191 | while the first run is up `onKeyDown` swallows every key, so a menu, Esc or Home key cannot leave it; Back is let through, else the first run's own `BackHandler` never ran (a page back; on page 1 of Run setup again, back to Settings) |
+| `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 355, 377 | KompaktOS: what would open inkOS's Simple Tray pulls down the phone's own notifications (`IoriKompaktOS.openShade`); where that fails the tray opens as before |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 431, 433 | KompaktOS (`IoriKompaktOS`): once per install the real status bar on and the swipe down left to the system shade; inkOS's meink helper not started there, as its Kompakt app owns the e-ink modes |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 468 | `Iori.guardCrashes(this)`, right after onCreate puts CrashHandler back |
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 469 | `IoriDark.atStart(...)`, before onCreate reads the theme: where the system has a dark setting of its own, Home's theme is the system's |
@@ -150,14 +151,19 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/MainActivity.kt` | 645 | `IoriDark.systemChanged(...)` in `onConfigurationChanged`: the system's dark setting changed while Home was up, and Home turns with it |
 | `app/src/main/java/com/github/gezimos/inkos/MainViewModel.kt` | 1075-1095 | the clock turns with the system's minute tick, and at once when the time or the zone changes |
 | `app/src/main/java/com/github/gezimos/inkos/MainViewModel.kt` | 1272-1278 | `updateHomeNotifications`: a notification changes its own home line only (`IoriHomeLines`) |
+| `app/src/main/java/com/github/gezimos/inkos/data/Constants.kt` | 301, 326 | the Simple Tray action is named Notifications on KompaktOS, where it opens the phone's own (`IoriKompaktOS.trayName`) |
 | `app/src/main/java/com/github/gezimos/inkos/data/Constants.kt` | 377, 408, 424, 452 | 19 Nov: no Hoog font. The `FontFamily.Hoog` entry and its three `when` branches are each replaced by a marker comment; a stored `Hoog` is made Public Sans at each start by `IoriRemoved.migrate`, called from `Iori.guardCrashes` |
 | `app/src/main/java/com/github/gezimos/inkos/data/Migration.kt` | 8 | migrations run on `UPSTREAM_VERSION_CODE`, so upstream's thresholds still fire; the write-back at the end of the same function stores that value |
 | `app/src/main/java/com/github/gezimos/inkos/data/Migration.kt` | 152 | migrated internal slots point at `BuildConfig.APPLICATION_ID`, not `app.inkos` |
 | `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 371 | a theme import leaves Theme mode (`APP_THEME`) alone where the system has a dark setting, and leaves out a theme's `INKOS_WALLPAPER_RESOURCE_ID` when it is a picture (`IoriRemoved.removedWallpaper`), which in this build would name another resource |
+| `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 639, 654 | edge swipe back and Auto E-ink refresh read as off on KompaktOS, which has its own ways back and refreshes the panel itself; what was saved is kept |
 | `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 714 | imports pass through `IoriBackup.rewrite`, so an inkOS backup restores into Home |
 | `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 718 | a full backup restore leaves Theme mode alone where the system has a dark setting |
 | `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 719 | on KompaktOS a full backup restore keeps the status bar on and does not bring back a swipe down to inkOS's tray (`IoriKompaktOS.keepOnRestore`): a MuditaOS backup would undo the KompaktOS defaults on the move |
+| `app/src/main/java/com/github/gezimos/inkos/data/Prefs.kt` | 1797 | on KompaktOS the tray's list of apps reads as empty (every app counts): its row is not shown there |
 | `app/src/main/java/com/github/gezimos/inkos/data/ThemePresets.kt` | 184, 185, 207, 208, 346, 347, 369, 370 | 19 Nov: the four themes that set a picture (SF, Leaf, NYC, Forrest) set none (`wallpaperResourceId = null`) and a solid background (`backgroundOpacity = 255`; inkOS's 175, 160, 10, 160 in the comments) |
+| `app/src/main/java/com/github/gezimos/inkos/data/repository/AppsRepository.kt` | 454 | the Simple Tray shortcut opens KompaktOS's own notifications |
+| `app/src/main/java/com/github/gezimos/inkos/helper/EditModeHelper.kt` | 509 | the count's source is named Notifications on KompaktOS, not Simple Tray |
 | `app/src/main/java/com/github/gezimos/inkos/helper/EditModeHelper.kt` | 992 | Edit mode → Background → Theme Mode is hidden where the system has a dark setting |
 | `app/src/main/java/com/github/gezimos/inkos/helper/IconUtility.kt` | 280 | `isSyntheticPackage` accepts Home's package, and `app.inkos` only when this build is inkOS, so the real inkOS beside it is an ordinary app |
 | `app/src/main/java/com/github/gezimos/inkos/helper/SearchHelper.kt` | 585 | a contact opens in Contacts (enishi) first, inkOS's chooser if that fails |
@@ -165,9 +171,10 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/helper/WallpaperUtility.kt` | 27 | 19 Nov: the fourteen picture wallpapers are gone from `PRESET_WALLPAPERS`; one marker comment stands for the fourteen lines. White, Black and the generated patterns stay |
 | `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 5, 7, 34, 35, 44, 45, 48, 62, 64, 69, 83, 101 | the brightness gesture pauses automatic brightness and brings it back (`IoriLight`) |
 | `app/src/main/java/com/github/gezimos/inkos/helper/utils/BrightnessHelper.kt` | 19 | the brightness-gesture toast, written in code, through `IoriNames.named` |
-| `app/src/main/java/com/github/gezimos/inkos/helper/utils/EinkRefreshHelper.kt` | 20, 51 | Auto E-ink refresh (20; a second one within half a second is left out) and the e-ink refresh gesture (51) ask KompaktOS for its own full refresh (broadcast `com.kompakt.service.action.REFRESH`); elsewhere inkOS's overlay flash as before |
+| `app/src/main/java/com/github/gezimos/inkos/helper/utils/EinkRefreshHelper.kt` | 50 | the e-ink refresh gesture asks KompaktOS for its own full refresh (broadcast `com.kompakt.service.action.REFRESH`); elsewhere inkOS's flash |
 | `app/src/main/java/com/github/gezimos/inkos/style/SettingsTheme.kt` | 94 | the house side margin on Settings pages (`IoriSettingsLook.ROW_SIDE`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/HomeFragment.kt` | 530, 531, 532 | the home lines are built once each time home comes up, and a notification changes only its own |
+| `app/src/main/java/com/github/gezimos/inkos/ui/HomeFragment.kt` | 862 | a press on the count of notifications opens KompaktOS's own notifications, not the tray |
 | `app/src/main/java/com/github/gezimos/inkos/ui/RecentsFragment.kt` | 671, 672 | Home is left out of its own Recents (671 only gains the `||` for 672) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 156, 169, 464 | the Settings restructure: a route `IoriHomeScreen`, its title, and its page, which is inkOS's own `SettingsHomeContent` |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 167, 168 | the About and Extras page titles read from strings (`iori_upstream_about_title`, `extra_features`) |
@@ -179,11 +186,13 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 580 | `IoriSettings.Foot(...)`: Folders and Home lines close the Home screen sub-page |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 669 | the e-ink mode row is not shown on KompaktOS (its Kompakt app owns the modes) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 679, 903, 917, 937, 965, 975, 987, 993, 1157, 1356, 1369, 1667, 1687, 2094 | rows that cycled through their choices in place open a house list (`iori.einkMode`, `iori.choose`): e-ink mode, the alignments, clock format, clock style, date format, notification count, sort order, icon shape, button corners, app name type; each writes what the cycle wrote |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 687, 1994, 2407, 2421 | Auto E-ink refresh, Edge swipe back and the Simple Tray rows are not shown on KompaktOS, which has its own |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 701 | the E-ink refresh delay row is not shown on KompaktOS, whose own refresh takes no delay |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 772, 773 | not being the default launcher is said in words (`iori_not_default`), not with a star |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 777 | `if (false)` before inkOS's Onboarding row: Run setup again on the top page does it |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 791, 797, 803, 1512, 1949, 1952 | inkOS's words written in code, read from iori strings: the notes on Guide, Restart (this app's name), Exit and UI scale, and the gesture-vs-page row's label and note |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 838, 846, 854, 862, 1344, 2077, 2085, 2088, 2099, 2106, 2113, 2123, 2136, 2146 | text sizes and gaps carry their unit ("sp", "dp"; `IoriSettingsLook.sp`) |
+| `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 983 | the count's source is named Notifications on KompaktOS |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 986 | a note that only repeated its label is left out |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 999-1008 | Player > Place: at the foot or under the date line (`IoriPlayerPlace`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 1210 | the widget height with a spaced "dp" |
@@ -198,6 +207,7 @@ write the new line numbers into the table after a merge.
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2365, 2383, 2399, 2414 | allowlists read "All apps" or "12 apps" (inkOS lets every app through while a list is empty), the character limit "20 characters" |
 | `app/src/main/java/com/github/gezimos/inkos/ui/SettingsFragment.kt` | 2397, 2398, 2400 | Clear when app opens and the Letters allowlist are hidden while the Letters window is off |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/AppsUI.kt` | 36, 1427, 1461 | 11-19 MuditaOS 2.0: the app drawer's long-press menu gains "E-ink mode" above App info, only where `IoriEinkModes` can read the phone's per-app modes; a pick writes the same table Mudita's own E-ink Modes screen uses |
+| `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 93 | a gesture set to Simple Tray opens KompaktOS's own notifications |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 270 | a press on the clock with no app picked goes to Time, or to the offer to get it (`IoriHandOff.clock`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GestureHelper.kt` | 291 | the same for the date and Datebook (`IoriHandOff.date`) |
 | `app/src/main/java/com/github/gezimos/inkos/ui/compose/GuideScreen.kt` | 481 | the Guide's Swipe Down note on KompaktOS, while that swipe is off: the phone's own notifications (`IoriKompaktOS.guideSwipeDown`) |

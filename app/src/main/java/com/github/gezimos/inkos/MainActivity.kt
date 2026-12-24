@@ -352,7 +352,7 @@ class MainActivity : AppCompatActivity() {
                 return
             }
             Constants.ACTION_OPEN_SIMPLE_TRAY -> {
-                try { navController.navigate(R.id.simpleTrayFragment) } catch (_: Exception) {}
+                if (!com.wanderwildwood.iori.IoriKompaktOS.openShade(this)) try { navController.navigate(R.id.simpleTrayFragment) } catch (_: Exception) {} // iori: KompaktOS: its own notifications
                 return
             }
             Constants.ACTION_OPEN_HUB -> {
@@ -374,7 +374,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun navigateToSimpleTray() {
-        if (!::navController.isInitialized) return
+        if (!::navController.isInitialized || com.wanderwildwood.iori.IoriKompaktOS.openShade(this)) return // iori: KompaktOS: its own notifications
         try {
             navController.popBackStack(R.id.mainFragment, false)
             navController.navigate(R.id.simpleTrayFragment)

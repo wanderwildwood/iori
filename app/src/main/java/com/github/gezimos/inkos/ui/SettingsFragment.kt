@@ -684,7 +684,7 @@ class SettingsFragment : Fragment() {
                 )
             }
             SettingsTitle(text = stringResource(R.string.extra_features), fontSize = titleFontSize)
-            SettingsSwitch(
+            if (!com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(requireContext())) SettingsSwitch( // iori: KompaktOS refreshes the panel itself
                 text = stringResource(R.string.auto_eink_refresh), fontSize = titleFontSize,
                 description = stringResource(R.string.desc_eink_auto_refresh),
                 defaultState = uiState.einkRefreshEnabled,
@@ -980,7 +980,7 @@ class SettingsFragment : Fragment() {
                 description = stringResource(R.string.desc_notification_count),
                 defaultState = homeUiState.showNotificationCount, onCheckedChange = { viewModel.setShowNotificationCount(it) })
             if (homeUiState.showNotificationCount) {
-                val countSourceLabels = arrayOf(stringResource(R.string.option_simple_tray), stringResource(R.string.option_letters), stringResource(R.string.option_hub))
+                val countSourceLabels = arrayOf(com.wanderwildwood.iori.IoriKompaktOS.trayName(requireContext(), R.string.option_simple_tray), stringResource(R.string.option_letters), stringResource(R.string.option_hub)) // iori: "Notifications" on KompaktOS
                 SettingsSelect(title = stringResource(R.string.desc_notification_style),
                     option = countSourceLabels.getOrElse(homeUiState.notificationCountSource) { "SimpleTray" },
                     description = null, // iori: the note only repeated the label
@@ -1991,7 +1991,7 @@ class SettingsFragment : Fragment() {
                 description = stringResource(R.string.desc_long_swipe),
                 onClick = { showSwipeRatioSlider(R.string.long_swipe_ratio, uiState.longSwipeThresholdRatio, Constants.MIN_LONG_SWIPE_RATIO, Constants.MAX_LONG_SWIPE_RATIO) { viewModel.setLongSwipeThresholdRatio(it) } }
             )
-            SettingsSwitch(text = stringResource(R.string.edge_swipe_back), fontSize = titleFontSize,
+            if (!com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(requireContext())) SettingsSwitch(text = stringResource(R.string.edge_swipe_back), fontSize = titleFontSize, // iori: KompaktOS has its own ways back
                 description = stringResource(R.string.desc_edge_swipe),
                 defaultState = uiState.edgeSwipeBackEnabled, onCheckedChange = { viewModel.setEdgeSwipeBackEnabled(it) })
             Spacer(modifier = Modifier.height(24.dp))
@@ -2404,7 +2404,7 @@ class SettingsFragment : Fragment() {
                     showAppAllowlistDialog(getString(R.string.letters_allowlist), uiState.allowedNotificationApps) { viewModel.setAllowedNotificationApps(it) }
                 }
             }
-            SettingsTitle(text = stringResource(R.string.simple_tray_title), fontSize = titleFontSize)
+            if (!com.wanderwildwood.iori.IoriKompaktOS.isKompaktOS(requireContext())) { SettingsTitle(text = stringResource(R.string.simple_tray_title), fontSize = titleFontSize) // iori: KompaktOS has its own notifications
             SettingsSelect(title = stringResource(R.string.notifications_per_page), option = uiState.notificationsPerPage.toString(),
                 fontSize = titleFontSize, description = stringResource(R.string.desc_noti_per_page), onClick = { viewModel.setNotificationsPerPage((uiState.notificationsPerPage % 5) + 1) }, enabled = pushNotificationsEnabled)
             SettingsSwitch(text = stringResource(R.string.enable_bottom_navigation), fontSize = titleFontSize,
@@ -2418,7 +2418,7 @@ class SettingsFragment : Fragment() {
                     showSimpleTrayAllowlistDialog = false
                     showAppAllowlistDialog("Simple Tray Apps", uiState.allowedSimpleTrayApps) { viewModel.setAllowedSimpleTrayApps(it) }
                 }
-            }
+            } } // iori: as above
         }
     }
 

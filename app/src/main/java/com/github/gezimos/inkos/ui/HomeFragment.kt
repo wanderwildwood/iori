@@ -859,7 +859,7 @@ class HomeFragmentCompose : Fragment() {
                     } catch (_: Exception) {}
                 }
             }
-            else -> {
+            else -> if (!com.wanderwildwood.iori.IoriKompaktOS.openShade(requireContext())) { // iori: KompaktOS: its own notifications
                 // SimpleTray mode (default)
                 try {
                     findNavController().navigate(R.id.action_mainFragment_to_simpleTrayFragment)

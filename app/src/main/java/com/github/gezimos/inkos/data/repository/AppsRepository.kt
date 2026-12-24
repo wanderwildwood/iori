@@ -451,7 +451,7 @@ class AppsRepository(application: Application) {
                         Constants.INKOS_SHORTCUT_NOTIFICATIONS ->
                             fragment.findNavController().navigate(R.id.lettersFragment)
                         Constants.INKOS_SHORTCUT_SIMPLE_TRAY ->
-                            fragment.findNavController().navigate(R.id.simpleTrayFragment)
+                            if (!com.wanderwildwood.iori.IoriKompaktOS.openShade(context)) fragment.findNavController().navigate(R.id.simpleTrayFragment) // iori: KompaktOS: its own notifications
                         Constants.INKOS_SHORTCUT_HUB ->
                             fragment.findNavController().navigate(R.id.hubFragment)
                         Constants.INKOS_SHORTCUT_RECENTS ->

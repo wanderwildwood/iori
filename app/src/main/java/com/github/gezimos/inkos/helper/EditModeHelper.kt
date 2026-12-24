@@ -506,7 +506,7 @@ object EditModeHelper {
                         }
 
                         if (uiState.showNotificationCount) {
-                            val countSourceOptions = arrayOf(stringResource(R.string.option_simple_tray), stringResource(R.string.option_letters), stringResource(R.string.option_hub))
+                            val countSourceOptions = arrayOf(com.wanderwildwood.iori.IoriKompaktOS.trayName(context, R.string.option_simple_tray), stringResource(R.string.option_letters), stringResource(R.string.option_hub)) // iori: "Notifications" on KompaktOS
                             CycleRow(
                                 label = stringResource(R.string.desc_notification_style),
                                 options = countSourceOptions,

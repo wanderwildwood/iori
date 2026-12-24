@@ -298,7 +298,7 @@ object Constants {
                 RestartApp -> context.getString(R.string.restart_launcher)
                 OpenLettersScreen -> context.getString(R.string.letters_screen_title)
                 OpenRecentsScreen -> "Recents"
-                OpenSimpleTray -> context.getString(R.string.simple_tray_title)
+                OpenSimpleTray -> com.wanderwildwood.iori.IoriKompaktOS.trayName(context, R.string.simple_tray_title) // iori: "Notifications" on KompaktOS
                 OpenHub -> context.getString(R.string.shortcut_hub_short)
                 OpenSettings -> "Settings"
                 OpenAppDrawer -> context.getString(R.string.app_drawer)
@@ -323,7 +323,7 @@ object Constants {
                 RestartApp -> stringResource(R.string.restart_launcher)
                 OpenLettersScreen -> stringResource(R.string.letters_screen_title)
                 OpenRecentsScreen -> "Recents"
-                OpenSimpleTray -> stringResource(R.string.simple_tray_title)
+                OpenSimpleTray -> com.wanderwildwood.iori.IoriKompaktOS.trayName(androidx.compose.ui.platform.LocalContext.current, R.string.simple_tray_title) // iori: as above
                 OpenHub -> stringResource(R.string.shortcut_hub_short)
                 OpenSettings -> "Settings"
                 OpenAppDrawer -> stringResource(R.string.app_drawer)
