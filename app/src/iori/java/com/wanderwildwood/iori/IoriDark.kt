@@ -4,13 +4,11 @@ import android.app.Activity
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
-import android.content.Intent
 import android.content.res.Configuration
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Contrast
@@ -44,7 +42,7 @@ import com.wanderwildwood.iori.ui.HouseDialogs
  *
  * The switch is only on MuditaOS, which has no dark setting a person can reach. Anywhere else
  * ([systemHasDarkSetting]: KompaktOS, any other Android from 10 on) the system's own dark setting
- * is the one switch: Home's row only opens it, Home's own theme follows it ([atStart],
+ * is the one switch: Home shows no row for it, Home's own theme follows it ([atStart],
  * [systemChanged]), and the provider answers "not dark" whatever the switch was left at
  * ([answer]). Each app follows the system by itself, and a switch left on under MuditaOS before
  * the phone moved to KompaktOS would otherwise hold them all dark. Home has no switch there to
@@ -60,9 +58,6 @@ object IoriDark {
     private const val KEY_GIVEN = "dark_all_given"
 
     fun uri(context: Context): Uri = Uri.parse("content://${context.packageName}.dark/state")
-
-    /** Android's "dark theme settings" screen; the platform keeps the name of this action to itself. */
-    private const val DARK_THEME_SETTINGS = "android.settings.DARK_THEME_SETTINGS"
 
     /** Mudita's own Settings app, which MuditaOS has in place of Android's Settings screens. */
     private const val MUDITA_SETTINGS = "com.mudita.settings"
@@ -108,19 +103,6 @@ object IoriDark {
         p.inputStream.bufferedReader().use { it.readText() }.trim().also { p.waitFor() }
     } catch (_: Exception) {
         ""
-    }
-
-    /** Opens the system's dark setting: its own screen, or the display settings, or Settings. */
-    fun openSystemDarkSetting(context: Context) {
-        val tries = listOf(DARK_THEME_SETTINGS, Settings.ACTION_DISPLAY_SETTINGS, Settings.ACTION_SETTINGS)
-        for (action in tries) {
-            val intent = Intent(action).apply { if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-            try {
-                context.startActivity(intent)
-                return
-            } catch (_: Exception) {
-            }
-        }
     }
 
     /** What the provider says for `dark`: Home's switch, and never dark where the system has its own setting. */
@@ -200,17 +182,8 @@ object IoriDark {
     @Composable
     fun SettingsRow(titleFontSize: TextUnit, setHomeTheme: (Constants.Theme) -> Unit) {
         val context = LocalContext.current
-        // The system's own dark setting is the switch, where it has one: the row only opens it.
-        if (remember { systemHasDarkSetting(context) }) {
-            SettingsHomeItem(
-                title = stringResource(R.string.iori_dark_title),
-                imageVector = Icons.Rounded.Contrast,
-                description = stringResource(if (systemNight(context)) R.string.iori_dark_system_on else R.string.iori_dark_system_off),
-                titleFontSize = titleFontSize,
-                onClick = { openSystemDarkSetting(context) },
-            )
-            return
-        }
+        // Where the system has a dark setting of its own, that is the switch: no row here.
+        if (remember { systemHasDarkSetting(context) }) return
         var dark by remember { mutableStateOf(on(context)) }
         SettingsHomeItem(
             title = stringResource(R.string.iori_dark_title),

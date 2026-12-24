@@ -29,7 +29,7 @@ import com.github.gezimos.inkos.ui.dialogs.ComposeDialogManager
  * it as they are, not rewritten. `SettingsFragment` calls [Top] for its home page, and draws
  * inkOS's own rows only on the Home screen sub-page, which [Foot] closes.
  *
- *  - **Phone-wide**: Dark mode, Nextcloud account, Default apps. Font and size come here later.
+ *  - **Phone-wide**: Dark mode (MuditaOS only), Nextcloud account, Default apps. Font and size come here later.
  *  - **Apps**: Your apps, the one page for the house's apps (their section folders, install and
  *    update): [IoriYourApps].
  *  - **Home**: Home screen (inkOS's Home, App drawer, Fonts, Notifications, Extras, then Folders

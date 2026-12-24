@@ -43,8 +43,8 @@ only. Source: https://github.com/wanderwildwood/iori
   told by Mudita's Settings app (`com.mudita.settings`) on a system that is not LineageOS
   (`Build.DISPLAY` or `ro.lineage.*`), which keeps KompaktOS apart; `IoriDark.systemHasDarkSetting`
   is the one place this is decided. Anywhere else from Android 10 on, the system's setting is
-  the switch: Home's row opens the system's dark-theme screen (or display settings), the first
-  run's light/dark button is not drawn, Home's theme follows the system's night setting, and
+  the switch: Home's Settings show no Dark mode row (until 1.0.5 a row there opened the system's
+  screen), the first run's light/dark button is not drawn, Home's theme follows the system's night setting, and
   the provider answers "not dark" whatever the switch was left at, so a switch left on under
   MuditaOS cannot hold the apps dark after a move to KompaktOS.
 - **One Nextcloud login.** Home signs in to the person's Nextcloud once (first run, page 5, or
@@ -72,7 +72,7 @@ only. Source: https://github.com/wanderwildwood/iori
   apps' side is `sync/HomeAccount.kt`, the same file in each app that has the row "Use the
   phone's Nextcloud account".
 - **Settings in Home's own order** (`IoriSettings.kt`, makeover piece 2, 11-19): the top page is
-  Home's, drawn with inkOS's rows and headings: **Phone-wide** (Dark mode, Nextcloud account,
+  Home's, drawn with inkOS's rows and headings: **Phone-wide** (Dark mode on MuditaOS, Nextcloud account,
   Default apps; font and size come here later), **Apps** (Your apps, the one row and the one
   page for the house's apps, `IoriYourApps`; see below), **Home** (Home screen, Look & feel, Gestures, Advanced),
   and **Setup and about** (Run setup again, which opens the first run at its first page and
