@@ -602,6 +602,12 @@ would set `release.yml` off six times once Actions is on.
 13. Upstream fixes: the two fix commits (all-day events by their date; honour
     `canShowBadge()`) can go to gezimos as issue patches, each on its own.
 
+### Release notes, v1.0.6
+
+> # Home 1.0.6
+>
+> - **On KompaktOS:** Home leaves to the phone what the phone does itself. Its own rows for dark mode, Auto E-ink refresh, Simple Tray and Edge swipe back are gone there, and a gesture that opened the tray opens the phone's notifications. On MuditaOS they all stay.
+
 ### Release notes, v1.0.5
 
 > # Home 1.0.5
