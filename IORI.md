@@ -602,6 +602,12 @@ would set `release.yml` off six times once Actions is on.
 13. Upstream fixes: the two fix commits (all-day events by their date; honour
     `canShowBadge()`) can go to gezimos as issue patches, each on its own.
 
+### Release notes, v1.0.7
+
+> # Home 1.0.7
+>
+> - **Nextcloud account:** Garden, an app still to come, may use the account you sign in to in Home. As with the others, Home checks the certificate it is signed with before handing anything over.
+
 ### Release notes, v1.0.6
 
 > # Home 1.0.6
