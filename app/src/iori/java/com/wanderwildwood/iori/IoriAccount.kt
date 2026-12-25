@@ -89,6 +89,7 @@ object IoriAccount {
         "com.wanderwildwood.mimidoku" to "dd932da2650dfc58b52ac6897648eb2a2e9ee8ae67d750c3869ddd3ca0d83f0e",
         "com.wanderwildwood.yumecho" to "6ce096a3c48c12e1ef0d158e0d4eb3a8c355c74be8ac84c92697de2d84f9f62f",
         "com.wanderwildwood.shoka" to "7479c85dab42dd4e97629ccff0b7eb62e1f09722b9da86ab781737286a5c6342",
+        "com.wanderwildwood.niwa" to "a610e3b75c9dfebe9fabc59cbfe3f320844888bae13999eeb0408c1d8d2fb36d",
     )
 
     /**

@@ -32,9 +32,21 @@ class IoriAccountTest {
         val listed = apps.associate { it.asJsonObject.get("package").asString to it.asJsonObject.get("cert").asString.lowercase() }
         assertTrue(IoriAccount.CALLERS.isNotEmpty())
         IoriAccount.CALLERS.forEach { (pkg, cert) ->
-            assertEquals("cert pinned for $pkg", listed[pkg], cert)
             assertEquals(64, cert.length)
+            // Not released yet, so not in Your apps. The day it is listed, this line has to go.
+            if (pkg in notReleasedYet) assertFalse("$pkg is listed now: take it out of notReleasedYet", pkg in listed)
+            else assertEquals("cert pinned for $pkg", listed[pkg], cert)
         }
+    }
+
+    private val notReleasedYet = setOf("com.wanderwildwood.niwa")
+
+    @Test
+    fun gardenIsAnsweredOnlyWithItsOwnReleaseCert() {
+        val garden = "com.wanderwildwood.niwa"
+        assertTrue(allowed(false, garden to listOf("a610e3b75c9dfebe9fabc59cbfe3f320844888bae13999eeb0408c1d8d2fb36d")))
+        assertFalse(allowed(false, garden to listOf(memoCert)))
+        assertFalse(allowed(false, garden to listOf(strange)))
     }
 
     @Test
