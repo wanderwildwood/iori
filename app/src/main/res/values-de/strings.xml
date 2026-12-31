@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Static shortcut labels -->
+    <string name="shortcut_app_drawer_short">App-Übersicht</string>
+    <string name="shortcut_letters_short">Briefe</string>
+    <string name="shortcut_simple_tray_short">Einfache Leiste</string>
+    <string name="shortcut_hub_short">Hub</string>
+    <string name="shortcut_recents_short">Zuletzt</string>
+    <string name="shortcut_settings_short">inkOS-Einstellungen</string>
+    <string name="shortcut_tab_apps">Apps</string>
+    <string name="shortcut_tab_pinned">Angeheftet</string>
+
+    <!-- Common labels -->
+    <string name="cancel">Abbrechen</string>
+    <string name="open">Öffnen</string>
+    <string name="browse">Durchsuchen</string>
+    <string name="delete">Löschen</string>
+    <string name="hide">Ausblenden</string>
+    <string name="unhide">Einblenden</string>
+    <string name="show">Anzeigen</string>
+    <string name="lock">Sperren</string>
+    <string name="unlock">Entsperren</string>
+    <string name="rename">Umbenennen</string>
+    <!-- Folders in the app drawer -->
+    <string name="folder">Ordner</string>
+    <string name="folder_new">Neuer Ordner</string>
+    <string name="folder_starters">Starter-Ordner</string>
+    <string name="folder_take_out">Aus Ordner nehmen</string>
+    <string name="folder_delete">Ordner löschen</string>
+    <string name="folder_name">Ordnername</string>
+    <string name="folders">Ordner</string>
+    <string name="folders_row_desc">Gruppen von Apps in der App-Übersicht</string>
+    <!-- A folder in the Settings list: its name and how many apps it holds -->
+    <plurals name="folder_with_count">
+        <item quantity="one">%1$s, %2$d App</item>
+        <item quantity="other">%1$s, %2$d Apps</item>
+    </plurals>
+    <string name="info">Info</string>
+    <string name="okay">Okay</string>
+    <string name="enabled">Aktiviert</string>
+    <string name="disabled">Deaktiviert</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="done">Fertig</string>
+    <string name="search">Suchen</string>
+    <string name="left">Links</string>
+    <string name="center">Mitte</string>
+    <string name="right">Rechts</string>
+    <string name="top">Oben</string>
+    <string name="bottom">Unten</string>
+    <string name="off">Aus</string>
+    <string name="dark">Dunkel</string>
+    <string name="light">Hell</string>
+    <string name="system_default">System</string>
+    <string name="select_app">App auswählen</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="customizations">Anpassungen</string>
+
+    <!-- Buttons -->
+    <string name="btn_save">Speichern</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_copy">Kopieren</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="deselect_all">Auswahl aufheben</string>
+    <string name="btn_paste">Einfügen</string>
+    <string name="btn_back">Zurück</string>
+    <string name="btn_back_arrow">← Zurück</string>
+    <string name="btn_back_upper">ZURÜCK</string>
+    <string name="btn_skip">ÜBERSPRINGEN</string>
+    <string name="btn_select">AUSWÄHLEN</string>
+    <string name="btn_next">WEITER</string>
+    <string name="btn_finish">FERTIG</string>
+    <string name="choose_app">APP WÄHLEN</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_charging">Wird geladen</string>
+    <string name="cd_notifications">Benachrichtigungen</string>
+    <string name="cd_previous_event">Vorheriges Ereignis</string>
+    <string name="cd_next_event">Nächstes Ereignis</string>
+    <string name="cd_left_shortcut">Linke Verknüpfung</string>
+    <string name="cd_right_shortcut">Rechte Verknüpfung</string>
+    <string name="cd_edit_widget">Widget bearbeiten</string>
+    <string name="cd_decrease">Verringern</string>
+    <string name="cd_increase">Erhöhen</string>
+    <string name="cd_delete_font">Schriftart löschen</string>
+    <string name="cd_font_license">Schriftart-Lizenz</string>
+    <string name="cd_remove">Entfernen</string>
+    <string name="cd_add">Hinzufügen</string>
+    <string name="cd_dismiss">Verwerfen</string>
+
+    <!-- Tab labels -->
+    <string name="tab_style">Stil</string>
+    <string name="tab_function">Funktion</string>
+    <string name="tab_gestures">Gesten</string>
+    <string name="tab_theme">Design</string>
+    <string name="tab_alignment">Ausrichtung</string>
+    <string name="tab_islands_corners">Inseln/Ecken</string>
+    <string name="tab_icons">Symbole</string>
+    <string name="tab_notifications">Benachrichtigungen</string>
+    <string name="tab_search">Suche</string>
+    <string name="tab_filtering">Filter</string>
+    <string name="tab_fonts">Schriftarten</string>
+    <string name="tab_custom">Benutzerdefiniert</string>
+
+    <!-- Settings navigation -->
+    <string name="settings_name">Einstellungen</string>
+    <string name="settings_home_title">Startseite</string>
+    <string name="settings_look_feel_title">Aussehen &amp; Bedienung</string>
+    <string name="settings_gestures_title">Gesten</string>
+    <string name="settings_hidden_apps_title">Versteckte Apps</string>
+    <string name="settings_advanced_title">Erweitert</string>
+    <string name="settings_exit_inkos_title">inkOS beenden</string>
+    <string name="fonts_settings_title">Typografie</string>
+    <string name="look_feel_settings_title">Aussehen &amp; Bedienung</string>
+    <string name="gestures_settings_title">Gesten</string>
+    <string name="notification_section">Benachrichtigungen</string>
+    <string name="notification_home">Startseiten-Benachrichtigungen</string>
+
+    <!-- Settings section titles -->
+    <string name="home_management">Startseite &amp; App-Verwaltung</string>
+    <string name="home_widgets">Startseiten-Widgets</string>
+    <string name="top_widgets">Obere Widgets</string>
+    <string name="clock_section">Uhr</string>
+    <string name="date_row_section">Datumszeile</string>
+    <string name="bottom_widgets">Untere Widgets</string>
+    <string name="layout_positioning">Layout &amp; Position</string>
+    <string name="visibility_display">Sichtbarkeit &amp; Anzeige</string>
+    <string name="element_colors">Farben</string>
+    <string name="donate">Spenden</string>
+    <string name="community">Community</string>
+    <string name="about">Über</string>
+    <string name="desc_about">Mitwirkende &amp; Unterstützung</string>
+    <string name="tooltip_pinch_settings">In leeren Bereichen zusammenziehen, um die Einstellungen zu öffnen</string>
+    <string name="extra_features">Extras</string>
+    <string name="icons_buttons">Symbole &amp; Schaltflächen</string>
+    <string name="text_islands_section">Textinseln</string>
+    <string name="system_section">System</string>
+    <string name="other_functions">Weitere Funktionen</string>
+
+    <!-- Edit mode -->
+    <string name="edit_mode">Bearbeitungsmodus</string>
+    <string name="exit_edit_mode">Bearbeitungsmodus beenden</string>
+
+    <!-- Home settings -->
+    <string name="home_apps">Startseiten-Apps</string>
+    <string name="apps_on_home_screen">Anzahl der Startseiten-Apps</string>
+    <string name="pages_on_home_screen">Anzahl der Seiten</string>
+    <string name="enable_home_pager">Seitenanzeige aktivieren</string>
+    <string name="home_page_reset">Startseite zurücksetzen</string>
+    <string name="lock_home_apps">Startseiten-Apps sperren</string>
+    <string name="lock_settings">Einstellungen sperren</string>
+    <string name="longpress_app_info">Langes Drücken für App-Info</string>
+    <string name="extend_home_apps_area">Klickbereich erweitern</string>
+    <string name="home_alignment">Ausrichtung Startseite</string>
+    <string name="home_apps_alignment">Ausrichtung der Startseiten-Apps</string>
+    <string name="home_clock_alignment">Ausrichtung der Uhr</string>
+    <string name="home_date_alignment">Ausrichtung des Datums</string>
+    <string name="home_quote_alignment">Ausrichtung des Widgets</string>
+    <string name="app_size_gap">App-Größe/Abstand</string>
+    <string name="nr_apps_pages">Anz. Apps/Seiten</string>
+    <string name="margin_offset">Rand/Versatz</string>
+
+    <!-- Clock -->
+    <string name="show_clock">Uhr anzeigen</string>
+    <string name="clock_format">Uhrzeitformat</string>
+    <string name="clock_style">Uhrenstil</string>
+    <string name="show_am_pm">AM/PM anzeigen</string>
+    <string name="dual_clocks">Zweite Uhr</string>
+    <string name="second_clock_offset">Versatz der zweiten Uhr</string>
+
+    <!-- Date row -->
+    <string name="date_format">Datumsformat</string>
+    <string name="show_date">Datum</string>
+    <string name="show_date_battery_combo">Datum + Akku</string>
+    <string name="show_battery">Akku anzeigen</string>
+    <string name="show_notification_count">Benachrichtigungsanzahl anzeigen</string>
+
+    <!-- Bottom widgets -->
+    <string name="bottom_widget">Unteres Widget</string>
+    <string name="bottom_widget_disabled">Deaktiviert</string>
+    <string name="bottom_widget_quote">Spruch</string>
+    <string name="bottom_widget_events">Ereignisse</string>
+    <string name="bottom_widget_android">Android-Widget</string>
+    <string name="bottom_widget_shortcuts">Verknüpfungen</string>
+    <string name="bottom_widget_total_usage">Gesamtnutzung</string>
+    <string name="bottom_widget_page_dots">Seitenpunkte</string>
+    <string name="show_quote">Spruch anzeigen</string>
+    <string name="show_audio_widget">Audio-Widget anzeigen</string>
+    <string name="show_android_widget">Android-Widget anzeigen</string>
+    <string name="quote_text">Spruchtext</string>
+    <string name="shortcut_left_icon">Linkes Symbol</string>
+    <string name="shortcut_left_action">Linke Aktion</string>
+    <string name="shortcut_right_icon">Rechtes Symbol</string>
+    <string name="shortcut_right_action">Rechte Aktion</string>
+    <string name="hide_outline">Umriss ausblenden</string>
+
+    <!-- Android widget -->
+    <string name="android_widget_height">Widget-Höhe</string>
+    <string name="android_widget_margin_start">Linker Rand</string>
+    <string name="android_widget_margin_end">Rechter Rand</string>
+    <string name="android_widget_alignment">Widget-Ausrichtung</string>
+    <string name="choose_android_widget">Widget wählen</string>
+    <string name="remove_android_widget">Widget entfernen</string>
+    <string name="loading_widget">Widget wird geladen…</string>
+
+    <!-- Calendar events -->
+    <string name="events_grant_permission">Berechtigung erteilen</string>
+    <string name="events_grant_permission_subtitle">Um auf Kalenderereignisse zuzugreifen</string>
+    <string name="events_choose_calendar">Kalender wählen</string>
+    <string name="events_all_calendars">Alle Kalender</string>
+    <string name="events_no_calendar">Kein Kalender ausgewählt</string>
+    <string name="events_no_events">Keine anstehenden Ereignisse</string>
+    <string name="events_today">Heute</string>
+    <string name="events_all_day">ganztägig</string>
+    <string name="events_filter">Filter</string>
+    <string name="events_filter_24h">24 Stunden</string>
+    <string name="events_filter_1week">1 Woche</string>
+    <string name="events_filter_2weeks">2 Wochen</string>
+    <string name="events_filter_1month">1 Monat</string>
+
+    <!-- Notifications -->
+    <string name="show_notification_badge">Sternchen-Benachrichtigung</string>
+    <string name="label_notifications">Beschriftete Benachrichtigungen</string>
+    <string name="badge_indicator">Punkt-Anzeige</string>
+    <string name="badge_character_limit">Zeichenlimit</string>
+    <string name="show_media_playing_indicator">Sternchen bei Mediawiedergabe</string>
+    <string name="show_media_playing_name">Name bei Mediawiedergabe</string>
+    <string name="show_sender_name">Absendername</string>
+    <string name="show_conversation_group_name">Gruppenname</string>
+    <string name="show_message">Nachricht</string>
+    <string name="clear_conversation_on_app_open">Beim Öffnen der App löschen</string>
+    <string name="letters_window">Briefefenster</string>
+    <string name="letters_allowlist">Briefe-Whitelist</string>
+    <string name="push_notifications">Benachrichtigungen aktivieren</string>
+    <string name="chat_notifications_section">Chat-Benachrichtigungen</string>
+    <string name="home_notifications_allowlist">Startseiten-Benachr.-Whitelist</string>
+    <string name="notification_permission_enabled">Benachrichtigungszugriff an</string>
+    <string name="notifications_per_page">Benachrichtigungen pro Seite</string>
+    <string name="enable_bottom_navigation">Untere Navigation aktivieren</string>
+    <string name="no_notifications">Keine Benachrichtigungen</string>
+    <string name="letters_screen_title">Briefe</string>
+    <string name="simple_tray_title">Einfache Leiste</string>
+    <string name="simple_tray_allowlist">Whitelist der einfachen Leiste</string>
+    <string name="simple_tray_apps">Apps der einfachen Leiste</string>
+    <string name="hub_allowlist">Hub-Whitelist</string>
+    <string name="hub_apps">Hub-Apps</string>
+
+    <!-- App drawer -->
+    <string name="app_drawer">App-Übersicht</string>
+    <string name="app_drawer_alignment">Ausrichtung</string>
+    <string name="az_filter">A-Z-Filter</string>
+    <string name="filtring">Filterung</string>
+    <string name="show_icons">Symbole anzeigen</string>
+    <string name="sort_order">Sortierung</string>
+    <string name="hide_home_apps">Startseiten-Apps ausblenden</string>
+    <string name="search_hidden_apps">Versteckte Apps durchsuchen</string>
+
+    <!-- Search -->
+    <string name="search_everything">Alles durchsuchen</string>
+    <string name="search_contacts">Kontakte durchsuchen</string>
+    <string name="search_web">Web durchsuchen</string>
+    <string name="search_settings">Einstellungen durchsuchen</string>
+    <string name="search_music">Musik durchsuchen</string>
+    <string name="search_files">Dateien durchsuchen</string>
+    <string name="search_folders">Ordner durchsuchen</string>
+    <string name="search_folders_add">Hinzufügen</string>
+    <string name="auto_show_keyboard">Tastatur automatisch anzeigen</string>
+    <string name="auto_launch_result">Ergebnis automatisch starten</string>
+    <string name="contacts_to_show">Anzuzeigende Kontakte</string>
+    <string name="no_folders_selected">Keine Ordner ausgewählt</string>
+
+    <!-- Fonts -->
+    <string name="settings_font_section">Schriftart Einstellungen</string>
+    <!-- // iori: settings_font_hoog removed with the Hoog font -->
+    <string name="apps_font">Schriftart Apps</string>
+    <string name="clock_font">Schriftart Uhr</string>
+    <string name="date_font">Schriftart Datum</string>
+    <string name="quote_font">Schriftart Widget</string>
+    <string name="letters_font">Schriftart Briefe</string>
+    <string name="universal_custom_font">Universalschriftart</string>
+    <string name="app_notification_font">Schriftart Punkt-Benachr.</string>
+    <string name="label_notifications_font">Schriftart beschriftete Benachr.</string>
+    <string name="label_notifications_size">Größe beschriftete Benachr.</string>
+    <string name="title_label">Titel</string>
+    <string name="title_font">Schriftart Titel</string>
+    <string name="title_size">Titelgröße</string>
+    <string name="body_font">Schriftart Text</string>
+    <string name="body_text_size">Textgröße</string>
+    <string name="home_fonts">Startseiten-Schriftarten</string>
+    <string name="reset_all">Alle zurücksetzen</string>
+    <string name="add_custom_font">Eigene Schriftart hinzufügen...</string>
+    <string name="custom_fonts">Eigene Schriftarten</string>
+    <string name="no_custom_fonts">Keine eigenen Schriftarten</string>
+    <string name="confirm_delete_font">Löschen bestätigen</string>
+
+    <!-- Sizes -->
+    <string name="app_text_size">App-Größe</string>
+    <string name="clock_text_size">Uhrgröße</string>
+    <string name="date_text_size">Datumsgröße</string>
+    <string name="quote_text_size">Widget-Größe</string>
+    <string name="settings_text_size">Textgröße Einstellungen</string>
+    <string name="app_drawer_size">Größe App-Übersicht</string>
+    <string name="app_padding_size">Abstand zwischen Apps</string>
+    <string name="icon_size">Symbolgröße</string>
+    <string name="widget_size">Widget-Größe</string>
+    <string name="home_apps_y_offset">Y-Versatz Startseiten-Apps</string>
+    <string name="top_widget_margin">Rand oberes Widget</string>
+    <string name="bottom_widget_margin">Rand unteres Widget</string>
+
+    <!-- App name display -->
+    <string name="app_name_mode">App-Namenstyp</string>
+    <string name="app_name_mode_normal">Groß-/Kleinschreibung</string>
+    <string name="app_name_mode_all_caps">GROSSBUCHSTABEN</string>
+    <string name="small_caps_apps">kleinbuchstaben</string>
+
+    <!-- Look &amp; Feel -->
+    <string name="themes">Voreinstellungen</string>
+    <string name="custom_theme">Benutzerdefiniert</string>
+    <string name="theme_mode">Designmodus</string>
+    <string name="choose_wallpaper_picker">Hintergrundauswahl wählen</string>
+    <string name="background_color">Hintergrund</string>
+    <string name="text_color">Textfarbe</string>
+    <string name="battery_color">Akku</string>
+    <string name="button_corners">Ecken der Schaltflächeninseln</string>
+    <string name="text_islands">Textinseln aktivieren</string>
+    <string name="invert_islands">Inseln invertieren</string>
+    <string name="show_status_bar">Statusleiste anzeigen</string>
+    <string name="show_navigation_bar">Gesten-/Navigationsleiste anzeigen</string>
+    <string name="vibration_feedback">Vibrationsfeedback</string>
+    <string name="vibration_strength">Vibrationsstärke</string>
+
+    <!-- Gestures -->
+    <string name="tap_click_actions">Tippen/Klicken</string>
+    <string name="double_tap">Doppeltippen</string>
+    <string name="clock_click_app">Klick auf die Uhr</string>
+    <string name="date_click_app">Klick auf das Datum</string>
+    <string name="quote_click_app">Klick auf den Spruch</string>
+    <string name="edit_gestures_settings_toast">Aktionen &amp; Gesten in Einstellungen/Gesten bearbeiten</string>
+    <string name="swipe_movement">Wischbewegung</string>
+    <string name="swipe_left_app">Nach links wischen</string>
+    <string name="swipe_right_app">Nach rechts wischen</string>
+    <string name="swipe_up_app">Nach oben wischen</string>
+    <string name="swipe_down_app">Nach unten wischen</string>
+    <string name="swipe_threshold_ratios">Schwellenwerte für Wischen</string>
+    <string name="short_swipe_ratio">Kurzes Wischen</string>
+    <string name="long_swipe_ratio">Langes Wischen</string>
+    <string name="swipe_ratio_display_format">%1$.2fx</string>
+    <string name="swipe_ratio_dialog_hint">Gib ein Verhältnis zwischen %1$.2f× und %2$.2f× ein</string>
+    <string name="swipe_ratio_value_label">Verhältnis</string>
+    <string name="edge_swipe_back">Randwischen zum Zurückgehen</string>
+    <string name="use_volume_keys_for_pages">Lautstärketasten-Navigation</string>
+
+    <!-- Gesture actions -->
+    <string name="open_app">Apps</string>
+    <string name="gesture_tab_inkos">inkOS</string>
+    <string name="gesture_tab_system">System</string>
+    <string name="private_space">Private Bereiche</string>
+    <string name="next_page">Zur nächsten Seite</string>
+    <string name="previous_page">Zur vorherigen Seite</string>
+    <string name="eink_auto_refresh">Automatische E-Ink-Aktualisierung</string>
+    <string name="eink_auto_mode">E-Ink-Modus</string>
+    <string name="eink_refresh">E-Ink-Aktualisierung</string>
+    <string name="lock_screen">Sperrbildschirm</string>
+    <string name="show_recents">Zuletzt anzeigen</string>
+    <string name="quick_settings">Schnelleinstellungen</string>
+    <string name="power_dialog">Energiedialog</string>
+    <string name="open_quick_settings">Schnelleinstellungen öffnen</string>
+    <string name="open_power_dialog">Energiedialog öffnen</string>
+    <string name="open_tools">Werkzeuge öffnen</string>
+    <string name="open_clock">Uhr öffnen</string>
+
+    <!-- Advanced settings -->
+    <string name="advanced_settings_title">Erweitert</string>
+    <string name="app_version">App-Version</string>
+    <string name="advanced_settings_set_as_default_launcher">Als Standard-Launcher festlegen</string>
+    <string name="advanced_settings_change_default_launcher">Standard-Launcher ändern</string>
+    <string name="advanced_settings_restart_title">Launcher neu starten</string>
+    <string name="restart_launcher">Launcher neu starten</string>
+    <string name="advanced_settings_backup_restore_title">Sicherung/Wiederherstellung</string>
+    <string name="backup_all_data">Alle Daten sichern</string>
+    <string name="backup_theme">Design sichern</string>
+    <string name="advanced_settings_backup_restore_restore">Wiederherstellen</string>
+    <string name="advanced_settings_backup_restore_clear_title">Einstellungen löschen</string>
+    <string name="advanced_settings_backup_restore_clear_description">Möchtest du das wirklich tun?</string>
+    <string name="advanced_settings_backup_restore_clear_yes">Ja</string>
+    <string name="advanced_settings_backup_restore_clear_no">Nein</string>
+    <string name="advanced_settings_share_application_description">Verbessere deine Erfahrung mit %1$s!</string>
+    <string name="advanced_settings_share_application_description_addon">Hol es dir jetzt auf %1$s und sieh, worüber alle reden! %2$s\n</string>
+    <string name="auto_eink_refresh">Automatische E-Ink-Aktualisierung</string>
+    <string name="auto_refresh_home_only">Automatisch aktualisieren nur auf der Startseite</string>
+    <string name="eink_refresh_delay">Verzögerung der E-Ink-Aktualisierung</string>
+    <string name="ui_scale">UI-Skalierung</string>
+    <string name="onboarding">Einführung</string>
+    <string name="guide">Anleitung</string>
+    <string name="buy_me_a_coffee">Spendiere mir einen Kaffee</string>
+    <string name="github_sponsors">GitHub Sponsors</string>
+    <string name="report_issues">Probleme melden</string>
+    <string name="reddit_inkos">Reddit — r/inkos</string>
+    <string name="font_license_ofl">Schriftart-Lizenz (OFL)</string>
+    <string name="credits">Mitwirkende</string>
+
+    <!-- App shortcuts -->
+    <string name="app_shortcuts">App-Verknüpfungen</string>
+    <string name="shortcuts_selected">%1$d ausgewählt</string>
+    <string name="no_app_shortcuts">Keine App-Verknüpfungen verfügbar</string>
+    <string name="no_inkos_shortcuts">Keine inkOS-Verknüpfungen</string>
+    <string name="no_pinned_shortcuts">Keine angehefteten Verknüpfungen. Angeheftete Verknüpfungen können aus Browsern (wie Chrome/Firefox/Brave) oder aus anderen Apps wie Activity Launcher erstellt werden.</string>
+    <string name="system_shortcuts_search_hint">Systemverknüpfungen sind jetzt über die Suche verfügbar. Aktiviere die Einstellungssuche in App-Übersicht / Sucheinstellungen.</string>
+    <string name="shortcut_icon">Verknüpfungssymbol</string>
+
+    <!-- Favorites -->
+    <string name="favorite_apps">Lieblings-Apps</string>
+    <string name="reorder_apps">Apps neu anordnen</string>
+    <string name="edit_favorites">Favoriten bearbeiten</string>
+    <string name="max_favorites_reached">Maximum von %d Favoriten erreicht</string>
+
+    <!-- Separators -->
+    <string name="separator_empty">Leerzeichen</string>
+    <string name="separator_em_dash">Gedankenstrich —</string>
+    <string name="separator_dots">Punkte ···</string>
+
+    <!-- Context menu -->
+    <string name="unpin_shortcut">Verknüpfung lösen</string>
+    <string name="uninstall">Deinstallieren</string>
+    <string name="app_info">App-Info</string>
+
+    <!-- Format strings (edit mode sliders) -->
+    <string name="widget_height_fmt">Widget-Höhe: %1$ddp</string>
+    <string name="left_margin_fmt">Linker Rand: %1$d%%</string>
+    <string name="right_margin_fmt">Rechter Rand: %1$d%%</string>
+    <string name="top_margin_fmt">Rand oberes Widget: %1$d</string>
+    <string name="bottom_margin_fmt">Rand unteres Widget: %1$d</string>
+    <string name="y_offset_fmt">Y-Versatz Startseiten-Apps: %1$d</string>
+    <string name="app_text_size_fmt">App-Textgröße: %1$d</string>
+    <string name="app_gap_fmt">App-Abstand: %1$d</string>
+    <string name="num_home_apps_fmt">Anzahl Startseiten-Apps: %1$d</string>
+    <string name="num_pages_fmt">Anzahl Seiten: %1$d</string>
+    <string name="drawer_size_fmt">App-Größe: %1$d</string>
+    <string name="drawer_gap_fmt">App-Abstand: %1$d</string>
+    <string name="hidden_count_fmt">%1$d ausgeblendet</string>
+    <string name="selected_count_fmt">%1$d ausgewählt</string>
+
+    <!-- Option values -->
+    <string name="option_default">Standard</string>
+    <string name="option_box_solid">Volles Feld</string>
+    <string name="option_box_outline">Umrissfeld</string>
+    <string name="option_flip">Wenden</string>
+    <string name="option_round">Rund</string>
+    <string name="option_analog">Analog</string>
+    <string name="option_split">Geteilt</string>
+    <string name="option_horizontal">Horizontal</string>
+    <string name="option_stacked">Gestapelt</string>
+    <string name="option_digital">Digital</string>
+    <string name="option_matrix">Matrix</string>
+    <string name="option_system">System</string>
+    <string name="option_24_hour">24 Stunden</string>
+    <string name="option_12_hour">12 Stunden</string>
+    <string name="option_12_hour_alt">12 Stunden alt.</string>
+    <string name="option_date_format_1">Do, 5. Mär</string>
+    <string name="option_date_format_2">Do, Mär 5</string>
+    <string name="option_date_format_3">Mär 5</string>
+    <string name="option_date_format_4">5. Mär</string>
+    <string name="option_date_format_5">Mittwoch</string>
+    <string name="option_simple_tray">SimpleTray</string>
+    <string name="option_letters">Briefe</string>
+    <string name="option_hub">Hub</string>
+    <string name="option_pill">Pille</string>
+    <string name="option_rounded">Abgerundet</string>
+    <string name="option_square">Eckig</string>
+    <string name="option_az">A-Z</string>
+    <string name="option_most_used">Meistgenutzt</string>
+    <string name="option_last_used">Zuletzt genutzt</string>
+    <string name="option_recents">Zuletzt</string>
+    <string name="option_today">Heute</string>
+    <string name="option_this_week">Diese Woche</string>
+    <string name="option_this_month">Dieser Monat</string>
+    <string name="option_all_time">Gesamt</string>
+    <string name="option_time">Zeit</string>
+    <string name="option_money">Geld</string>
+    <string name="option_coffee">Kaffee</string>
+    <string name="option_none_widget">Keine</string>
+    <string name="option_all">Alle</string>
+
+    <!-- Icon style -->
+    <string name="icon_style">Symbolstil</string>
+    <string name="icon_shape">Symbolform</string>
+    <string name="icon_none">Keine</string>
+    <string name="icon_letters">Buchstaben</string>
+    <string name="icon_inkos">Getönt</string>
+    <string name="icon_minimal">Glyphe</string>
+    <string name="icon_filled">Gefüllt</string>
+    <string name="icon_tint_contrast">Tönungskontrast</string>
+    <string name="desc_icon_tint_contrast">Kontrast getönter Symbole anpassen (0,0× weich, 1,0× normal, 3,0× extrem)</string>
+    <string name="icon_system">System</string>
+    <string name="icon_preview_text">Ab</string>
+
+    <!-- Recents -->
+    <string name="default_view">Standardansicht</string>
+    <string name="usage_period">Nutzungszeitraum</string>
+    <string name="most_used_unit">Einheit der meistgenutzten</string>
+    <string name="currency_symbol">Währungssymbol</string>
+    <string name="hourly_rate">Stundensatz</string>
+    <string name="hourly_rate_hint">Stundensatz (ganze Zahl)</string>
+    <string name="unit_emoji">Einheiten-Emoji</string>
+    <string name="coffee_price">Kaffeepreis</string>
+    <string name="coffee_price_hint">Preis pro Kaffee (ganze Zahl)</string>
+    <string name="usage_permission">Nutzungsberechtigung</string>
+    <string name="no_recent_apps">Keine zuletzt verwendeten Apps</string>
+
+    <!-- Wallpaper -->
+    <string name="wallpaper">Hintergrundbild</string>
+    <string name="wallpaper_visibility">Sichtbarkeit des Hintergrundbilds</string>
+    <string name="wallpaper_set">ANWENDEN</string>
+    <string name="set_wallpaper_for">Hintergrundbild festlegen für</string>
+    <string name="wallpaper_inkos">inkOS</string>
+    <string name="wallpaper_android">Android</string>
+    <string name="wallpaper_home_screen">Startbildschirm</string>
+    <string name="wallpaper_lock_screen">Sperrbildschirm</string>
+    <string name="wallpaper_both">Beide</string>
+    <string name="about_inkos_wallpaper">Über das inkOS-Hintergrundbild</string>
+    <string name="what_is_inkos_wallpaper">Was ist das inkOS-Hintergrundbild?</string>
+    <string name="inkos_wallpaper_explanation">Das inkOS-Hintergrundbild ist ein „falsches“ Hintergrundbild, ein Bild, das über der eigentlichen Android-Hintergrundebene erscheint.\n\nEs soll das Zuschneiden und Zoomen deines Hintergrundbilds durch Android umgehen, das die 1:1-Pixelskalierung stören und dein Bild beeinträchtigen kann, besonders auf einem E-Ink-Gerät.\n\nAchte auf das richtige Seitenverhältnis oder verwende genau die Auflösung deines Displays.\n\nDas Festlegen eines Android-Hintergrundbilds löscht das inkOS-Hintergrundbild automatisch.</string>
+
+    <!-- Theme config -->
+    <string name="theme_config">Design-Konfiguration</string>
+    <string name="theme_config_hint">Deaktiviere die Einstellungen, die nicht überschrieben werden sollen. Aktivierte ersetzen deine bestehenden Einstellungen.</string>
+    <string name="config_colors">Farben</string>
+    <string name="config_font">Schriftart</string>
+    <string name="config_icons">Symbole</string>
+    <string name="config_layout">Layout</string>
+    <string name="config_wallpaper">Hintergrundbild</string>
+    <string name="theme_exported">Design exportiert</string>
+    <string name="theme_imported">Design importiert</string>
+
+    <!-- Backup / Restore -->
+    <string name="backup_restore_title">SICHERUNG / WIEDERHERSTELLUNG</string>
+    <string name="restore_data">Daten wiederherstellen</string>
+    <string name="export_theme">Design exportieren</string>
+    <string name="import_theme">Design importieren</string>
+    <string name="clear_all_data">Alle Daten löschen</string>
+    <string name="theme_export_import">Design</string>
+    <string name="desc_backup_restore">Alle Daten sichern, wiederherstellen oder löschen</string>
+    <string name="desc_theme_export_import">Deine Design-Einstellungen exportieren oder importieren</string>
+    <string name="clear_all_data_confirm_title">Alle Daten löschen</string>
+    <string name="clear_all_data_confirm_description">Dies löscht alle Einstellungen, eigenen Schriftarten, Hintergrundbilder und zwischengespeicherten Daten. Dies kann nicht rückgängig gemacht werden.</string>
+
+    <!-- Quick Menu -->
+    <string name="quick_menu">SCHNELLMENÜ</string>
+    <string name="inkos_settings">inkOS-Einstellungen</string>
+    <string name="system_settings">Systemeinstellungen</string>
+
+    <!-- Media player -->
+    <string name="open_music_app">Musik-App öffnen</string>
+    <string name="previous_track">Vorheriger Titel</string>
+    <string name="play_or_pause">Abspielen oder pausieren</string>
+    <string name="next_track">Nächster Titel</string>
+    <string name="stop_playback">Wiedergabe stoppen</string>
+
+    <!-- Private Space -->
+    <string name="alert_requires_android_v">Diese Funktion erfordert Android 15 oder neuer.</string>
+    <string name="toast_private_space_default_home_screen">inkOS muss der Standard-Startbildschirm sein, um auf den privaten Bereich zuzugreifen.</string>
+    <string name="toast_private_space_locked">Privater Bereich gesperrt</string>
+    <string name="toast_private_space_unlocked">Privater Bereich entsperrt</string>
+    <string name="toast_private_space_not_available">Privater Bereich ist nicht verfügbar</string>
+
+    <!-- Work Profile -->
+    <string name="work_profile">Arbeitsprofil</string>
+    <string name="toast_work_profile_paused">Arbeitsprofil pausiert</string>
+    <string name="toast_work_profile_resumed">Arbeitsprofil fortgesetzt</string>
+    <string name="toast_work_profile_not_available">Arbeitsprofil ist nicht verfügbar</string>
+
+    <!-- Hub -->
+    <string name="hub_all">Alle</string>
+    <string name="hub_messages">Nachrichten</string>
+    <string name="hub_calls">Anrufe</string>
+    <string name="hub_email">E-Mail</string>
+    <string name="hub_events">Ereignisse</string>
+    <string name="hub_other">Sonstiges</string>
+    <string name="hub_action">Aktion</string>
+    <string name="hub_open">Öffnen</string>
+    <string name="hub_clear_all">Alle löschen</string>
+    <string name="hub_clear">Löschen</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="privacy_updated">Zuletzt aktualisiert: Dezember 2025</string>
+    <string name="privacy_no_data_title">Keine Datensammlung</string>
+    <string name="privacy_no_data_body">inkOS verfolgt dich nicht. Wir können deine Daten nicht sammeln, speichern oder teilen, da inkOS nicht auf deine persönlichen Informationen zugreifen oder sie übertragen kann.</string>
+    <string name="privacy_no_server_title">Keine Serververbindungen</string>
+    <string name="privacy_no_server_body">inkOS verbindet sich mit keinem Server. Alle Funktionen laufen vollständig auf deinem Gerät. Es gibt keine Netzwerkkommunikation und keine externen Verbindungen.</string>
+    <string name="privacy_local_title">Nur lokale Daten</string>
+    <string name="privacy_local_body">inkOS zeigt nur Daten in der Vorschau an und stellt sie dar, die bereits auf deinem Telefon vorhanden sind. Alle App-Informationen, Benachrichtigungen und Einstellungen werden lokal verarbeitet. Nichts verlässt dein Gerät.</string>
+    <string name="privacy_open_source_title">Open Source</string>
+    <string name="privacy_open_source_body">inkOS ist Open Source. Du kannst den Quellcode auf GitHub prüfen, um diese Aussagen zu bestätigen.</string>
+    <string name="ofl_title">Open Font License 1.1</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">WILLKOMMEN</string>
+    <string name="onboarding_privacy">DATENSCHUTZ</string>
+    <string name="onboarding_notifications">BENACHRICHTIGUNGEN</string>
+    <string name="onboarding_default_launcher">STANDARD-STARTSEITE</string>
+    <string name="onboarding_settings">EINSTELLUNGEN</string>
+    <string name="onboarding_theme">DESIGN</string>
+    <string name="onboarding_home_apps">STARTSEITEN-APPS</string>
+    <string name="onboarding_app_version">APP-VERSION</string>
+    <string name="onboarding_read_policy">VOLLSTÄNDIGE ERKLÄRUNG LESEN</string>
+    <string name="onboarding_agree_policy">Ich stimme der Datenschutzerklärung zu</string>
+    <string name="onboarding_choose_preset">VOREINSTELLUNG WÄHLEN</string>
+    <string name="onboarding_edit_favorites">FAVORITEN BEARBEITEN</string>
+    <string name="onboarding_permission_granted">BERECHTIGUNG ERTEILT</string>
+    <string name="onboarding_grant_permission">BERECHTIGUNG ERTEILEN</string>
+    <string name="onboarding_default_set">STANDARD-LAUNCHER FESTGELEGT</string>
+    <string name="onboarding_set_default">STANDARD-LAUNCHER FESTLEGEN</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_service_name">inkOS-Aktionsdienst</string>
+    <string name="accessibility_service_description">inkOS verwendet diesen Bedienungshilfen-Dienst ausschließlich, um von dir Gesten zugewiesene Systemaktionen auszuführen: Bildschirm sperren, zuletzt verwendete Apps öffnen, Schnelleinstellungen öffnen und den Energiedialog öffnen. Dieser Dienst liest, sammelt, speichert oder teilt keine Bildschirminhalte, persönlichen Daten oder Nutzerinformationen. Keine Daten verlassen dein Gerät.</string>
+    <string name="can_not_delete_system_apps">System-Apps können nicht gelöscht werden</string>
+    <string name="drawer_list_empty_hint">Keine Apps gefunden</string>
+    <string name="long_press_for_settings">Irgendwo lange drücken für Einstellungen</string>
+    <string name="long_press_to_select_app">Lange drücken, um eine App auszuwählen</string>
+    <string name="swipe_up_for_apps">Nach oben und unten wischen für Seiten</string>
+    <string name="app_drawer_tips">Tipp: Nach unten wischen zum Verwerfen. Scrollen, um die Tastatur auszublenden.</string>
+
+    <!-- Biometric -->
+    <string name="text_authentication_cancel">Authentifizierung abgebrochen.</string>
+    <string name="text_authentication_error">Authentifizierungsfehler: %1$s (Code %2$d)</string>
+    <string name="text_authentication_failed">Authentifizierung fehlgeschlagen.</string>
+    <string name="text_biometric_login">Biometrische Anmeldung bei den inkOS-Einstellungen</string>
+    <string name="text_biometric_login_app">Biometrische Anmeldung für %1$s</string>
+    <string name="text_biometric_login_sub">Melde dich mit deinen biometrischen Zugangsdaten an.</string>
+
+    <!-- Crash reporting -->
+    <string name="acra_crash">Absturz</string>
+    <string name="acra_dialog_text">Es tut uns leid, aber %1$s ist auf ein unerwartetes Problem gestoßen und muss geschlossen werden. Bitte hilf uns, es zu verbessern, indem du einen Absturzbericht sendest.\n\n%1$s schätzt deine Privatsphäre und die gesammelten Daten dienen ausschließlich der Verbesserung der App-Stabilität. Es werden keine persönlichen Informationen gesammelt. Danke für deine Unterstützung!</string>
+    <string name="acra_send_report">Bericht senden</string>
+    <string name="acra_dont_send">Nicht senden</string>
+
+    <!-- Errors -->
+    <string name="error_invalid_file_title">Ungültiger Dateityp</string>
+    <string name="error_invalid_file_message">Verwende die exportierte .json-Sicherungsdatei</string>
+    <string name="error_no_file_picker_title">Keine Dateiauswahl gefunden</string>
+    <string name="error_no_file_picker_message">Es ist kein kompatibler Dateimanager installiert. Bitte installiere eine Dateimanager-App, um Sicherungen wiederherzustellen.</string>
+
+    <!-- Toast messages -->
+    <string name="toast_copied">Kopiert</string>
+    <string name="toast_pasted">Eingefügt</string>
+    <string name="toast_permission_failed">Berechtigungsanfrage fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="toast_bluetooth_permission">Bluetooth-Berechtigung zum Umschalten erforderlich</string>
+    <string name="toast_phone_permission">Telefonstatus-Berechtigung erforderlich</string>
+    <string name="toast_camera_permission">Kamera-Berechtigung für die Taschenlampe erforderlich</string>
+    <string name="toast_please_wait">Bitte warten…</string>
+    <string name="toast_all_dismissed">Alle Benachrichtigungen verworfen</string>
+    <string name="toast_no_flashlight">Keine Taschenlampe verfügbar</string>
+    <string name="toast_allow_bluetooth">Erlaube die Bluetooth-Berechtigung zum Umschalten</string>
+    <string name="toast_allow_camera">Erlaube die Kamera-Berechtigung für die Taschenlampe</string>
+    <string name="toast_android15_bluetooth">Android 15+ erfordert manuelles Umschalten von Bluetooth</string>
+    <string name="toast_no_widgets_available">Keine Widgets verfügbar</string>
+    <string name="toast_widget_config_unavailable">Widget-Konfiguration nicht verfügbar</string>
+    <string name="toast_shortcut_unpinned">Verknüpfung gelöst</string>
+    <string name="toast_unpin_failed">Lösen der Verknüpfung fehlgeschlagen</string>
+    <string name="toast_shortcut_removed">Verknüpfung aus der Übersicht entfernt</string>
+    <string name="toast_biometric_unavailable">Biometrische Authentifizierung nicht verfügbar</string>
+
+    <!-- Permission dialogs -->
+    <string name="perm_bluetooth_title">Bluetooth-Berechtigung</string>
+    <string name="perm_bluetooth_body">Diese App benötigt die Bluetooth-Berechtigung, um Bluetooth über die Schnelleinstellungsleiste ein- und auszuschalten.</string>
+    <string name="perm_phone_title">Telefonstatus-Berechtigung</string>
+    <string name="perm_phone_body">Diese App benötigt die Telefonstatus-Berechtigung, um Mobilfunkeinstellungen über die Schnelleinstellungsleiste zu lesen und zu steuern.</string>
+    <string name="perm_camera_title">Kamera-Berechtigung</string>
+    <string name="perm_camera_body">Diese App benötigt die Kamera-Berechtigung, um die Taschenlampenfunktion über die Schnelleinstellungsleiste zu nutzen.</string>
+    <string name="perm_write_settings_title">Berechtigung zum Ändern der Systemeinstellungen</string>
+    <string name="perm_write_settings_body">Diese App benötigt die Berechtigung zum Ändern der Systemeinstellungen, um die Bildschirmhelligkeit zu steuern. Du wirst zu den Android-Einstellungen weitergeleitet, um diese Berechtigung zu erteilen.</string>
+    <string name="perm_notification_title">Benachrichtigungszugriff</string>
+    <string name="perm_notification_body">inkOS benötigt Benachrichtigungszugriff, um deine Benachrichtigungen hier anzuzeigen. Du wirst zu den Android-Einstellungen weitergeleitet, um diese Berechtigung zu erteilen.</string>
+    <string name="bluetooth_permission_required_title">BLUETOOTH-BERECHTIGUNG ERFORDERLICH:</string>
+    <string name="bluetooth_permission_required_body">Dieses spezielle Werkzeug ist nur für Mudita Kompakt oder andere Telefone ohne Bluetooth-Verlauf nützlich. Fehlende Berechtigungen: %1$s. Bitte erteile die Berechtigungen, um Bluetooth-Funktionen zu nutzen.</string>
+
+    <!-- Widgets (Android home/lock screen) -->
+    <string name="quote_widget_label">Spruch</string>
+    <string name="quote_widget_description">Spruch auf der Startseite anzeigen</string>
+    <string name="quote_widget_loading">Wird geladen…</string>
+    <string name="notification_widget_label">Benachr. Sperrbildschirm</string>
+    <string name="notification_widget_description">Zeigt die Anzahl für die zuletzt verwendeten Apps</string>
+
+    <!-- Settings item descriptions -->
+    <string name="desc_home_settings">Widgets, Uhr &amp; Statusleiste</string>
+    <string name="desc_drawer_settings">Stil, Sortierung &amp; Suche</string>
+    <string name="desc_fonts_settings">Typografie &amp; Textgrößen</string>
+    <string name="desc_look_feel_settings">Design, Farben &amp; Hintergrundbild</string>
+    <string name="desc_gestures_settings">Wisch- &amp; Tippaktionen</string>
+    <string name="desc_notifications_settings">Markierungen &amp; Benachrichtigungspunkte</string>
+    <string name="desc_private_space">Privaten Bereich verwalten</string>
+    <string name="desc_work_profile">Arbeits-Apps umschalten</string>
+    <string name="desc_advanced_settings">Launcher &amp; Hilfsmittel</string>
+    <string name="desc_extras_settings">Extras &amp; Werkzeuge</string>
+    <string name="desc_buy_coffee">Mit einem Kaffee unterstützen</string>
+    <string name="desc_github_sponsor">GitHub-Sponsor werden</string>
+    <string name="desc_report_bugs">Fehler oder Wünsche melden</string>
+    <string name="desc_reddit_community">Der Reddit-Community beitreten</string>
+    <string name="desc_app_version">Tippen für App-Info</string>
+    <string name="desc_font_license">Open Font License</string>
+    <string name="desc_open_source">Ursprüngliche Forks</string>
+    <string name="desc_eink_mode">Löschen &gt; Kontrast &gt; Lesen</string>
+    <string name="desc_eink_auto_refresh">E-Ink-Nachleuchten verringern</string>
+    <string name="desc_eink_home_only">Automatisch aktualisieren nur auf der Startseite</string>
+    <string name="desc_eink_interval">Abstand zwischen Aktualisierungen</string>
+    <string name="desc_volume_keys">Lautstärketasten für Seiten verwenden</string>
+    <string name="desc_lock_home_apps">Neuordnung von Apps verhindern</string>
+    <string name="desc_longpress_app_info">Lange drücken für App-Info</string>
+    <string name="desc_lock_settings">Biometrische Sperre für Einstellungen</string>
+    <string name="desc_app_padding">Abstand zwischen Startseiten-Apps</string>
+    <string name="desc_home_y_offset">Vertikale Position der Apps</string>
+    <string name="desc_top_widget_margin">Abstand über Uhr/Datum</string>
+    <string name="desc_bottom_widget_margin">Abstand unter dem unteren Widget</string>
+    <string name="desc_home_apps_num">Anz. App-Favoriten auf der Startseite</string>
+    <string name="desc_home_pages_num">Anzahl der Seiten auf der Startseite</string>
+    <string name="desc_page_indicator">Seitenanzeigepunkte anzeigen</string>
+    <string name="desc_page_reset">Kehrt immer zur 1. Seite zurück</string>
+    <string name="desc_home_alignment">Startseiten-Apps ausrichten</string>
+    <string name="desc_show_clock">Uhr auf der Startseite anzeigen</string>
+    <string name="desc_clock_format">12h, 24h oder System wählen</string>
+    <string name="desc_clock_style">Visueller Stil der Uhr</string>
+    <string name="desc_show_am_pm">AM/PM auf der Uhr anzeigen</string>
+    <string name="desc_dual_clocks">Zweite Uhr mit Zeitzone</string>
+    <string name="desc_second_clock_offset">Zeitzonenunterschied festlegen</string>
+    <string name="desc_clock_alignment">Uhr ausrichten</string>
+    <string name="desc_show_date">Datum auf der Startseite anzeigen</string>
+    <string name="desc_date_format">Datumsanzeigeformat</string>
+    <string name="desc_show_battery">Akku in % neben dem Datum</string>
+    <string name="desc_notification_count">Anzahl ungelesener Benachrichtigungen</string>
+    <string name="desc_notification_style">Briefe oder Einfache Leiste</string>
+    <string name="desc_date_alignment">Datumszeile ausrichten</string>
+    <string name="desc_audio_widget">Media-Steuerung bei Wiedergabe</string>
+    <string name="desc_bottom_widget">Unteres Widget wählen</string>
+    <string name="desc_events_calendar">Kalender für Ereignisse</string>
+    <string name="desc_events_filter">Ereignisse nach Zeitraum filtern</string>
+    <string name="desc_quote_text">Eigener Spruchtext</string>
+    <string name="desc_quote_alignment">Unteres Widget ausrichten</string>
+    <string name="desc_choose_widget">Android-Widget auswählen</string>
+    <string name="desc_widget_height">Höhe des Android-Widgets</string>
+    <string name="desc_widget_margin_start">Linker Rand des Widgets</string>
+    <string name="desc_widget_margin_end">Rechter Rand des Widgets</string>
+    <string name="desc_remove_widget">Aktuelles Widget entfernen</string>
+    <string name="desc_extend_area">Volle Breite für Startseiten-Apps</string>
+    <string name="desc_all_apps">Alle installierten Apps durchsuchen</string>
+    <string name="desc_hidden_apps">Versteckte Apps verwalten</string>
+    <string name="desc_app_shortcuts">App-Verknüpfungen verwalten</string>
+    <string name="desc_drawer_font_size">Schriftgröße der Apps in der Übersicht</string>
+    <string name="desc_drawer_gap">Abstand zwischen Apps in der Übersicht</string>
+    <string name="desc_drawer_alignment">Apps in der Übersicht ausrichten</string>
+    <string name="desc_drawer_icons">Symbole in der Übersicht anzeigen</string>
+    <string name="desc_az_filter">A-Z-Schnellnavigationsfilter</string>
+    <string name="desc_drawer_sort">App-Sortierung in der Übersicht</string>
+    <string name="desc_hide_home_apps">Startseiten-Apps in der Übersicht ausblenden</string>
+    <string name="desc_show_search_bar">Suchleiste anzeigen</string>
+    <string name="desc_auto_keyboard">Tastatur automatisch öffnen</string>
+    <string name="desc_auto_open_result">Einzelnes Ergebnis automatisch öffnen</string>
+    <string name="desc_search_hidden">Auch versteckte Apps durchsuchen</string>
+    <string name="desc_search_contacts">Auch Kontakte durchsuchen</string>
+    <string name="desc_contact_lists">Kontaktlisten auswählen</string>
+    <string name="desc_search_web">Webergebnisse einbeziehen</string>
+    <string name="desc_search_settings">Einstellungsergebnisse einbeziehen</string>
+    <string name="desc_search_music">Musikergebnisse einbeziehen</string>
+    <string name="desc_search_files">Dateien in Ordnern durchsuchen</string>
+    <string name="desc_search_folders">Zu durchsuchende Ordner verwalten</string>
+    <string name="desc_theme_preset">Voreingestelltes Design wählen</string>
+    <string name="desc_theme_mode">Hell, dunkel oder System</string>
+    <string name="desc_element_colors">Hintergrund &amp; Text bearbeiten</string>
+    <string name="desc_wallpaper">Hintergrundbild wählen</string>
+    <string name="desc_wallpaper_opacity">Deckkraft des Hintergrundbilds festlegen</string>
+    <string name="desc_show_icons">Symbole neben Namen anzeigen</string>
+    <string name="desc_icon_pack">Symbolpaket wählen</string>
+    <string name="desc_icon_shape">Form der Symbolmasken</string>
+    <string name="desc_button_corners">Eckenstil für UI-Schaltflächen</string>
+    <string name="desc_text_islands">Hintergrundformen für Text</string>
+    <string name="desc_invert_islands">Text- &amp; Hintergrundfarbe der Inseln tauschen</string>
+    <string name="desc_vibration">Bei Berührung vibrieren</string>
+    <string name="desc_vibration_strength">Stärke aller Vibrationen anpassen</string>
+    <string name="desc_status_bar">System-Statusleiste anzeigen</string>
+    <string name="desc_navigation_bar">System-Navigationsleiste anzeigen</string>
+    <string name="desc_double_tap">Aktion bei Doppeltippen</string>
+    <string name="desc_clock_tap">Aktion bei Tippen auf die Uhr</string>
+    <string name="desc_date_tap">Aktion bei Tippen auf das Datum</string>
+    <string name="desc_quote_tap">Aktion bei Tippen auf den Spruch</string>
+    <string name="desc_swipe_left">Aktion bei Wischen nach links</string>
+    <string name="desc_swipe_right">Aktion bei Wischen nach rechts</string>
+    <string name="desc_swipe_up">Aktion bei Wischen nach oben</string>
+    <string name="desc_swipe_down">Aktion bei Wischen nach unten</string>
+    <string name="desc_short_swipe">Empfindlichkeit für kurzes Wischen</string>
+    <string name="desc_long_swipe">Empfindlichkeit für langes Wischen</string>
+    <string name="desc_edge_swipe">Randwischen zum Zurückgehen</string>
+    <string name="desc_universal_font">Eine Schriftart für alles</string>
+    <string name="desc_universal_font_select">Universalschriftart wählen</string>
+    <string name="desc_settings_font">Schriftart der Einstellungen</string>
+    <string name="desc_settings_size">Textgröße für Einstellungen</string>
+    <string name="desc_apps_font">Schriftart für App-Namen</string>
+    <string name="desc_apps_size">Textgröße für App-Namen</string>
+    <string name="desc_app_name_mode">Stil der Groß-/Kleinschreibung</string>
+    <string name="desc_clock_font">Schriftart für das Uhr-Widget</string>
+    <string name="desc_clock_size">Textgröße für die Uhr</string>
+    <string name="desc_date_font">Schriftart für die Datumsanzeige</string>
+    <string name="desc_date_size">Textgröße für das Datum</string>
+    <string name="desc_quote_font">Schriftart für das Spruch-Widget</string>
+    <string name="desc_quote_size">Textgröße für Sprüche</string>
+    <string name="desc_noti_label_font">Schriftart für Benachrichtigungsbeschriftungen</string>
+    <string name="desc_noti_label_size">Größe für Benachrichtigungsbeschriftungen</string>
+    <string name="desc_letters_title">Titel des Briefefensters</string>
+    <string name="desc_letters_title_font">Schriftart für Briefetitel</string>
+    <string name="desc_letters_title_size">Größe für Briefetitel</string>
+    <string name="desc_noti_body_font">Schriftart für Benachrichtigungstext</string>
+    <string name="desc_noti_body_size">Größe für Benachrichtigungstext</string>
+    <string name="desc_noti_access">Berechtigung zum Lesen von Benachrichtigungen</string>
+    <string name="desc_noti_dots">Benachrichtigungspunkte an Apps</string>
+    <string name="desc_noti_text_home">Benachrichtigungstext auf der Startseite</string>
+    <string name="desc_media_indicator">Anzeige bei Mediawiedergabe</string>
+    <string name="desc_media_track_name">Name des laufenden Titels anzeigen</string>
+    <string name="desc_noti_app_filter">App-Filter für Benachrichtigungen</string>
+    <string name="desc_sender_name">Namen des Nachrichtenabsenders anzeigen</string>
+    <string name="desc_group_name">Gruppenchatnamen anzeigen</string>
+    <string name="desc_message_preview">Vorschautext der Nachricht</string>
+    <string name="desc_noti_char_limit">Zeichenlimit für Benachrichtigungen</string>
+    <string name="desc_enable_letters">Briefefenster aktivieren</string>
+    <string name="desc_clear_on_open">Beim Öffnen der App löschen</string>
+    <string name="desc_letters_filter">App-Filter für Briefe</string>
+    <string name="desc_noti_per_page">Benachrichtigungen pro Seite</string>
+    <string name="desc_bottom_nav">Seitennavigation unten</string>
+    <string name="desc_simple_tray_filter">App-Filter für die einfache Leiste</string>
+
+    <string name="accessibility_permission_title">Bedienungshilfen-Berechtigung erforderlich</string>
+    <string name="accessibility_permission_message">inkOS benötigt Zugriff auf den Bedienungshilfen-Dienst, um diese Gestenaktion auszuführen (Bildschirm sperren, zuletzt verwendete Apps, Schnelleinstellungen oder Energiedialog).\n\nDieser Dienst führt nur die von dir zugewiesene Systemaktion aus. Er liest keine Bildschirminhalte, sammelt keine persönlichen Daten und überträgt keine Informationen. Die gesamte Verarbeitung bleibt auf deinem Gerät.\n\nDu wirst zu den Bedienungshilfen-Einstellungen weitergeleitet, um den inkOS-Aktionsdienst zu aktivieren.</string>
+    <string name="btn_deny">Ablehnen</string>
+    <string name="btn_allow">Erlauben</string>
+    <string name="write_settings_permission_title">Systemeinstellungen ändern</string>
+    <string name="write_settings_permission_message">Die Helligkeitssteuerung erfordert die Berechtigung zum Ändern der Systemeinstellungen. Du wirst zu den Einstellungen weitergeleitet, um diese Berechtigung zu erteilen.</string>
+
+</resources>
